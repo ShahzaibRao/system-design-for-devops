@@ -29,6 +29,7 @@ Har episode mein chaar kaam hote hain: masla samjho, AI se sahi cheez maango, co
 | 13 — Unique views (Redis HyperLogLog) | [chapters/13-unique-views](chapters/13-unique-views) | `ep13-unique-views` |
 | 14 — Refresh tokens + shorter sessions | [chapters/14-refresh-tokens](chapters/14-refresh-tokens) | `ep14-refresh-tokens` |
 | 15 — CSP headers | [chapters/15-csp-headers](chapters/15-csp-headers) | `ep15-csp-headers` |
+| 16 — Authorization and IDOR | [chapters/16-authorization-idor](chapters/16-authorization-idor) | `ep16-authorization-idor` |
 
 ## Kisi chapter ko chalana
 ```bash
