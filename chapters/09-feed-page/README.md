@@ -129,6 +129,16 @@ Asal browser recording par dikhe ga. Test posts saaf kar diye
 (1005 deleted), users wapas 10,002, posts zero, app band,
 MongoDB database-server par chalta raha.
 
+### Load numbers ki hadd
+
+Upar walay timings app-server ke andar se curl se naapay gaye
+single-request samples hain, k6 load metrics nahi. Asal load
+test stress-testing VM se k6 se chalta hai (avg, p90, p95,
+req/s, error rate, before/after comparison). Wo machine
+2026-12-17 ko band thi, is liye numbers invent nahi kiye.
+Script tayyar hai: `load-testing/feed.js` — stress VM par
+`k6 run -e BASE_URL=http://<app-server-ip>:8000 load-testing/feed.js`.
+
 ## Architect ka faisla
 
 - **API pehle, page baad mein.** Feed ki logic curl se pakki
