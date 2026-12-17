@@ -17,6 +17,7 @@ Har episode mein chaar kaam hote hain: masla samjho, AI se sahi cheez maango, co
 | 01 — Simple signup/login | [chapters/01-simple-signup-login](chapters/01-simple-signup-login) | `ep01-simple-signup-login` |
 | 02 — Password hashing | [chapters/02-password-hashing](chapters/02-password-hashing) | `ep02-password-hashing` |
 | 03 — Database (MongoDB) | [chapters/03-database-mongodb](chapters/03-database-mongodb) | `ep03-database-mongodb` |
+| 04 — Username filter (Bloom) | [chapters/04-username-filter](chapters/04-username-filter) | `ep04-username-filter` |
 
 ## Kisi chapter ko chalana
 ```bash
