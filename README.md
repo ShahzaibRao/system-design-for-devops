@@ -24,6 +24,7 @@ Har episode mein chaar kaam hote hain: masla samjho, AI se sahi cheez maango, co
 | 08 — Frontend pages | [chapters/08-frontend-pages](chapters/08-frontend-pages) | `ep08-frontend-pages` |
 | 09 — Feed page | [chapters/09-feed-page](chapters/09-feed-page) | `ep09-feed-page` |
 | 10 — Session handling | [chapters/10-session-handling](chapters/10-session-handling) | `ep10-session-handling` |
+| 11 — XSS attack and patch | [chapters/11-xss-attack-and-patch](chapters/11-xss-attack-and-patch) | `ep11-xss-attack-and-patch` |
 
 ## Kisi chapter ko chalana
 ```bash
