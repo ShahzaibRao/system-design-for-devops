@@ -26,6 +26,7 @@ Har episode mein chaar kaam hote hain: masla samjho, AI se sahi cheez maango, co
 | 10 — Session handling | [chapters/10-session-handling](chapters/10-session-handling) | `ep10-session-handling` |
 | 11 — XSS attack and patch | [chapters/11-xss-attack-and-patch](chapters/11-xss-attack-and-patch) | `ep11-xss-attack-and-patch` |
 | 12 — CSRF protection | [chapters/12-csrf-protection](chapters/12-csrf-protection) | `ep12-csrf-protection` |
+| 13 — Unique views (Redis HyperLogLog) | [chapters/13-unique-views](chapters/13-unique-views) | `ep13-unique-views` |
 
 ## Kisi chapter ko chalana
 ```bash
