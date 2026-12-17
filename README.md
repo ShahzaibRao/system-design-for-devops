@@ -21,6 +21,7 @@ Har episode mein chaar kaam hote hain: masla samjho, AI se sahi cheez maango, co
 | 05 — Observability + load testing | [chapters/05-observability-load-testing](chapters/05-observability-load-testing) | `ep05-observability-load-testing` |
 | 06 — Signup load test (bcrypt cost) | [chapters/06-signup-load-test](chapters/06-signup-load-test) | `ep06-signup-load-test` |
 | 07 — Login rate limiting | [chapters/07-login-rate-limiting](chapters/07-login-rate-limiting) | `ep07-login-rate-limiting` |
+| 08 — Frontend pages | [chapters/08-frontend-pages](chapters/08-frontend-pages) | `ep08-frontend-pages` |
 
 ## Kisi chapter ko chalana
 ```bash
