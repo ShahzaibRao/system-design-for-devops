@@ -31,6 +31,7 @@ Har episode mein chaar kaam hote hain: masla samjho, AI se sahi cheez maango, co
 | 15 — CSP headers | [chapters/15-csp-headers](chapters/15-csp-headers) | `ep15-csp-headers` |
 | 16 — Authorization and IDOR | [chapters/16-authorization-idor](chapters/16-authorization-idor) | `ep16-authorization-idor` |
 | 17 — Cursor pagination | [chapters/17-cursor-pagination](chapters/17-cursor-pagination) | `ep17-cursor-pagination` |
+| 18 — Feed cache | [chapters/18-feed-cache](chapters/18-feed-cache) | `ep18-feed-cache` |
 
 ## Kisi chapter ko chalana
 ```bash

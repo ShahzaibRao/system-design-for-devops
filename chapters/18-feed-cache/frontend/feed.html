@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Feed - Social Lab</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/feed.css">
+</head>
+<body>
+  <div class="feed-container">
+    <h1>Feed</h1>
+    <p id="logged-in-as">Checking session...</p>
+    <p><button type="button" id="logout-button">Logout</button></p>
+    <form id="create-post-form">
+      <label for="post-content">What is on your mind?</label>
+      <textarea id="post-content" rows="3" required></textarea>
+      <button type="submit">Post</button>
+    </form>
+    <div id="message"></div>
+    <div id="posts">Loading feed...</div>
+  <p><button type="button" id="load-more-button" hidden>Load More</button></p>
+    <p class="note">What this page demonstrates: posts, likes, comments, and total views from Chapter 09. Views increase on page load only, not on like or comment refresh. Session token from login decides who you are; the server trusts the token, never a typed username. Logout deletes the session on the server too.</p>
+  </div>
+  <script src="/static/feed.js"></script>
+</body>
+</html>
