@@ -1,0 +1,5 @@
+fastapi
+uvicorn[standard]
+bcrypt==5.0.0
+pymongo
+prometheus-client

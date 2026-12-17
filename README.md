@@ -18,6 +18,7 @@ Har episode mein chaar kaam hote hain: masla samjho, AI se sahi cheez maango, co
 | 02 — Password hashing | [chapters/02-password-hashing](chapters/02-password-hashing) | `ep02-password-hashing` |
 | 03 — Database (MongoDB) | [chapters/03-database-mongodb](chapters/03-database-mongodb) | `ep03-database-mongodb` |
 | 04 — Username filter (Bloom) | [chapters/04-username-filter](chapters/04-username-filter) | `ep04-username-filter` |
+| 05 — Observability + load testing | [chapters/05-observability-load-testing](chapters/05-observability-load-testing) | `ep05-observability-load-testing` |
 
 ## Kisi chapter ko chalana
 ```bash
