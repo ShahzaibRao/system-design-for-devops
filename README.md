@@ -34,6 +34,7 @@ Har episode mein chaar kaam hote hain: masla samjho, AI se sahi cheez maango, co
 | 18 — Feed cache | [chapters/18-feed-cache](chapters/18-feed-cache) | `ep18-feed-cache` |
 | 19 — Followers + followed-only feed | [chapters/19-followers-feed](chapters/19-followers-feed) | `ep19-followers-feed` |
 | 20 — Database indexing | [chapters/20-db-indexing](chapters/20-db-indexing) | `ep20-db-indexing` |
+| 21 — Replication + read/write split | [chapters/21-replication](chapters/21-replication) | `ep21-replication` |
 
 ## Kisi chapter ko chalana
 ```bash
