@@ -33,6 +33,7 @@ Har episode mein chaar kaam hote hain: masla samjho, AI se sahi cheez maango, co
 | 17 — Cursor pagination | [chapters/17-cursor-pagination](chapters/17-cursor-pagination) | `ep17-cursor-pagination` |
 | 18 — Feed cache | [chapters/18-feed-cache](chapters/18-feed-cache) | `ep18-feed-cache` |
 | 19 — Followers + followed-only feed | [chapters/19-followers-feed](chapters/19-followers-feed) | `ep19-followers-feed` |
+| 20 — Database indexing | [chapters/20-db-indexing](chapters/20-db-indexing) | `ep20-db-indexing` |
 
 ## Kisi chapter ko chalana
 ```bash
