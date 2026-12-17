@@ -1,0 +1,27 @@
+# DevOps ke liye System Design
+
+Ye repo "DevOps ke liye System Design" video series ka code hai.
+Har chapter ka folder hai, aur us folder mein wohi exact code hai jo episode mein dikhaya gaya hai.
+
+## Ye series kis ke liye hai
+- **DevOps engineers**, jo production sambhalte hain aur developer ki request ke peeche ka system samajhna chahte hain.
+- **Vibe coders**, jo AI se app banate hain aur usay achay tareeqay se publish karna chahte hain.
+
+AI code likh sakta hai. Lekin kya maangna hai, aur jo mila wo theek hai ya nahi, ye faisla tumhara hai. Isi ko system design kehte hain.
+
+Har episode mein chaar kaam hote hain: masla samjho, AI se sahi cheez maango, code check karo, aur phir tor kar dekho.
+
+## Chapters
+| Chapter | Folder | Tag |
+|---|---|---|
+| 01 — Simple signup/login | [chapters/01-simple-signup-login](chapters/01-simple-signup-login) | `ep01-simple-signup-login` |
+| 02 — Password hashing | [chapters/02-password-hashing](chapters/02-password-hashing) | `ep02-password-hashing` |
+
+## Kisi chapter ko chalana
+```bash
+cd chapters/02-password-hashing
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/uvicorn main:app --port 8000
+```
+Phir doosri terminal mein chapter ke README wale curl commands chalao.
