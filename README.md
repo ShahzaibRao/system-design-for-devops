@@ -23,6 +23,7 @@ Har episode mein chaar kaam hote hain: masla samjho, AI se sahi cheez maango, co
 | 07 — Login rate limiting | [chapters/07-login-rate-limiting](chapters/07-login-rate-limiting) | `ep07-login-rate-limiting` |
 | 08 — Frontend pages | [chapters/08-frontend-pages](chapters/08-frontend-pages) | `ep08-frontend-pages` |
 | 09 — Feed page | [chapters/09-feed-page](chapters/09-feed-page) | `ep09-feed-page` |
+| 10 — Session handling | [chapters/10-session-handling](chapters/10-session-handling) | `ep10-session-handling` |
 
 ## Kisi chapter ko chalana
 ```bash
