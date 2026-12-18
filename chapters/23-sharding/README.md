@@ -27,7 +27,7 @@ aaya (unsharded 48,032 docs/s, range 61,617, hashed
 44,847 — sab in-memory, network hashed ko sust karta
 hai). Sharding insert speed ka jadoo nahi hai; ye
 **ceiling** uthata hai jab data/cache aik machine se
-bara ho jaye. Raw output: [results/insert-bench-output.txt](results/insert-bench-output.txt)
+bara ho jaye. Raw output: `results/` (supporting raw evidence)
 
 ## Topology — konsi file konsi VM par
 
@@ -48,7 +48,7 @@ single mongod (production mein har shard khud replica
 set). WiredTiger cache 0.25GB hai kyunke Mongo is se
 kam qabool nahi karta (`cacheSizeGB must be greater
 than or equal to 0.25` — 0.1 try kiya tha, error
-[results/compose-output.txt](results/compose-output.txt) mein hai).
+`results/` (supporting raw evidence) mein hai).
 Mem limit cache se bara rakho: 192m/256m par config
 OOM-kill hua aur shard1 thrash hua, is liye shard
 384–512m, config/mongos 320m.
@@ -57,25 +57,49 @@ OOM-kill hua aur shard1 thrash hua, is liye shard
 
 1. **Ye Grafana wali VM ka terminal hai**, yahan shard1
    start kar raha hun:
-   `MONGO_BIND=172.31.25.94 docker compose -f sharding/docker-compose.monitoring-server.yml up -d`
+   
+
+```bash
+MONGO_BIND=172.31.25.94 docker compose -f sharding/docker-compose.monitoring-server.yml up -d
+```
+
    phir container ke andar initiate:
-   `docker exec social-lab-shard1 mongosh --quiet "mongodb://127.0.0.1:27017/?directConnection=true" --eval 'printjson(rs.initiate({_id:"shard1rs",members:[{_id:0,host:"172.31.25.94:27021"}]}))'`
+   
+
+```bash
+docker exec social-lab-shard1 mongosh --quiet "mongodb://127.0.0.1:27017/?directConnection=true" --eval 'printjson(rs.initiate({_id:"shard1rs",members:[{_id:0,host:"172.31.25.94:27021"}]}))'
+```
+
 2. **Ye mera stress server hai**, yahan config+shard2
    start kar raha hun:
-   `MONGO_BIND=172.31.24.157 CONFIG_HOST=172.31.24.157:27020 docker compose -f sharding/docker-compose.stress-server.yml up -d config shard2`
+   
+
+```bash
+MONGO_BIND=172.31.24.157 CONFIG_HOST=172.31.24.157:27020 docker compose -f sharding/docker-compose.stress-server.yml up -d config shard2
+```
+
    phir dono initiate (config `configsvr:true` ke saath,
    host `172.31.24.157:27020`; shard2 host
    `172.31.24.157:27022`), phir mongos:
-   `MONGO_BIND=172.31.24.157 CONFIG_HOST=172.31.24.157:27020 docker compose -f sharding/docker-compose.stress-server.yml up -d mongos`
+   
+
+```bash
+MONGO_BIND=172.31.24.157 CONFIG_HOST=172.31.24.157:27020 docker compose -f sharding/docker-compose.stress-server.yml up -d mongos
+```
+
 3. **Ye mera stress server hai**, yahan mongos se shards
    jor raha hun: `sh.addShard("shard1rs/172.31.25.94:27021")`
    aur `sh.addShard("shard2rs/172.31.24.157:27022")`
-   (raw: [results/initiate-output.txt](results/initiate-output.txt))
+   (raw: `results/` (supporting raw evidence))
 4. **Ye mera stress server hai**, yahan shardlab setup
    chala raha hun (chunk size 1MB taake chhote dataset
    par chunks banein, balancer band, hashed + range
-   collections): `mongosh "mongodb://172.31.24.157:27024" sharding/setup-shardlab.js`
-   (raw: [results/shardlab-setup-output.txt](results/shardlab-setup-output.txt))
+   collections):
+
+```bash
+mongosh "mongodb://172.31.24.157:27024" sharding/setup-shardlab.js
+```
+   (raw: `results/` (supporting raw evidence))
 5. **Ye mera stress server hai**, yahan insert bench
    chala raha hun: `MONGOS_URI=mongodb://172.31.24.157:27024 python3 sharding/insert-bench.py`
 
@@ -86,8 +110,8 @@ neeche jaye to ruk jao — yehi kal ki wedge ki wajah thi.
 
 Distribution 30k par bhi wahi thi (hashed 14,999/15,001),
 100k par upar wali table. Raw:
-[results/distribution-100k-output.txt](results/distribution-100k-output.txt),
-[results/explain-output.txt](results/explain-output.txt) (targeted 1 doc
+`results/` (supporting raw evidence),
+`results/` (supporting raw evidence) (targeted 1 doc
 examined vs range-key par 30,000).
 
 Balancer on kiya to 90 second mein range collection ke
@@ -95,7 +119,7 @@ chunks migrate hona shuru ho gaye (shard2 par 13,000
 copies aa gayin, purani copies abhi saaf nahi hui
 theen). Sabak: **balancer chunks hilaata hai, waqt
 lagta hai; ghalat key ki likhai phir bhi hot shard par
-hi jati hai.** Raw: [results/balancer-output.txt](results/balancer-output.txt)
+hi jati hai.** Raw: `results/` (supporting raw evidence)
 
 Parallel scan wala choke bhi naapa gaya: 8 threads ka
 aggregation scan unsharded collection par shard1 ko
@@ -103,14 +127,14 @@ mem-limit (384MiB) par thrash kar gaya, primary
 step-down ho gaya, `FailedToSatisfyReadPreference`
 aaya. Container restart (limit 512m) se wapas aaya,
 data volume mehfooz tha. Raw:
-[results/agg-bench-100k-output.txt](results/agg-bench-100k-output.txt)
+`results/` (supporting raw evidence)
 
 ## Cleanup aur data ki hifazat
 
 Playground alag database (`shardlab`) tha, app ka
 `social_lab` chhua hi nahi. Aakhir mein dono compose
 `down -v`, phir counts verify: **users 10,002, posts 0**,
-rs0 healthy. Raw: [results/cleanup-counts-output.txt](results/cleanup-counts-output.txt)
+rs0 healthy. Raw: `results/` (supporting raw evidence)
 
 ## Architect ka faisla
 
@@ -141,3 +165,38 @@ rs0 healthy. Raw: [results/cleanup-counts-output.txt](results/cleanup-counts-out
 ## Fresh fleet topology note (2026-12-18) — imaandari
 
 Fresh fleet: app 172.31.24.99 (`--workers 2`), database 172.31.18.35, replica 172.31.28.7, cache 172.31.27.91, monitoring 172.31.25.94 (sirf Grafana+Prometheus), stress 172.31.24.157, kafka 172.31.20.52. **Sharding wala purana setup shard ko monitoring VM par rakhta tha — ye nayi topology ke khilaf hai. Fresh fleet par sharding re-run pending hai** (shard apni machine par hona chahiye); is chapter ke numbers purani fleet ke hain, labelled. Per-server compose files chapter root mein hain.
+
+## Commands — copy-paste, har VM labelled
+
+**Database wali VM ka terminal** (172.31.18.35):
+
+```bash
+docker compose -f docker-compose.database-server.yml up -d
+```
+
+**Ye cache wali VM ka terminal hai** (172.31.27.91, sirf Redis):
+
+```bash
+docker compose -f docker-compose.cache-server.yml up -d
+```
+
+**Ye Grafana wali VM ka terminal hai, yahan dashboard ke metrics aa rahe hain** (172.31.25.94):
+
+```bash
+docker compose -f docker-compose.monitoring-server.yml up -d
+```
+
+**Ye main app wali VM ke terminal par run kar raha hun** (172.31.24.99, sirf app, dono cores):
+
+```bash
+FILTER_ENABLED=true FILTER_CAPACITY=120000 BCRYPT_ROUNDS=12 RATE_LIMIT_ENABLED=true MONGO_URI='mongodb://172.31.18.35:27017,172.31.28.7:27017/?replicaSet=rs0' REDIS_URL=redis://172.31.27.91:6379/0 KAFKA_BOOTSTRAP_SERVERS=172.31.20.52:9092 .venv/bin/uvicorn main:app --host 0.0.0.0 --port 8000 --workers 2
+```
+
+**Ye mera stress server hai, yahan main k6 ki command run kar raha hun** (172.31.24.157):
+
+```bash
+BASE_URL=http://172.31.24.99:8000 VUS=50 DURATION=30s k6 run --quiet load-testing/feed-cache.js
+```
+
+Raw outputs sirf supporting evidence hain, asal numbers upar wali
+tables mein hain: [`results/`](results/) (jahan maujood ho).

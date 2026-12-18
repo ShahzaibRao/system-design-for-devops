@@ -21,8 +21,8 @@ har run, stepwise ramp jab tak choke na kare:
 
 Errors dono taraf **0.00%** har run mein. Raw k6
 terminal output har run ka:
-[results/k6-sync-vus100.txt](results/k6-sync-vus100.txt),
-[results/k6-async-dbconsumer-vus100.txt](results/k6-async-dbconsumer-vus100.txt)
+`results/` (supporting raw evidence),
+`results/` (supporting raw evidence)
 (baaki runs bhi `results/` mein hain).
 
 Imaandari se: throughput ka farq **1.35x** hai, 10x
@@ -53,24 +53,27 @@ Yehi wo farq hai jo viewer ko dikhna chahiye: **sync
 mein database sust ho to user sust hota hai; async mein
 burst Kafka mein khara rehta hai aur database apni
 raftaar se khaata hai.** Raw:
-[results/burst-consumer-down-output.txt](results/burst-consumer-down-output.txt),
-[results/burst-drain-output.txt](results/burst-drain-output.txt),
-[results/duplicate-replay-output.txt](results/duplicate-replay-output.txt)
+`results/` (supporting raw evidence),
+`results/` (supporting raw evidence),
+`results/` (supporting raw evidence)
 
 ## Topology — konsi file konsi VM par
 
 | VM | Private IP | Kya chalta hai |
 |---|---|---|
 | App wali VM (app-server) | 172.31.24.99 | app (uvicorn :8000), `KAFKA_LIKES_ENABLED=true/false` |
-| Database wali VM (database-server) | 172.31.18.35 | MongoDB rs0 + Redis + **consumer** (`consumer.py`) |
-| Grafana wali VM (monitoring-server) | 172.31.20.52 | Kafka broker (`kafka/docker-compose.monitoring-server.yml`, :9092) + Prometheus/Grafana |
+| Database wali VM (database-server) | 172.31.18.35 | MongoDB PRIMARY |
+| Replica wali VM (replica-server) | 172.31.28.7 | MongoDB SECONDARY + ARBITER |
+| Cache wali VM (cache-server) | 172.31.27.91 | sirf Redis |
+| Kafka wali VM (kafka-server) | 172.31.20.52 | sirf Kafka broker (`kafka/docker-compose.kafka-server.yml`, :9092) |
+| Grafana wali VM (monitoring-server) | 172.31.25.94 | sirf Prometheus + Grafana |
 | Stress server (stress-testing) | 172.31.24.157 | k6 (`load-testing/kafka-likes.js`) |
 
 Consumer pehle app wali VM par rakha tha — wo app ka
 CPU kha raha tha (async 100 VU p95 477.7ms). Database
 wali VM par le jane se p95 403.8ms ho gaya. **Consumer
 alag machine par rakho.** Raw:
-[results/consumer-move-output.txt](results/consumer-move-output.txt)
+`results/` (supporting raw evidence)
 
 Hadd: single broker, RF 1, heap 256M. Production mein
 3 brokers, RF 3, `acks=all`. Broker gir jaye to produce
@@ -78,24 +81,49 @@ ruk jaye ga — ye hadd saaf hai.
 
 ## Khud chalana hai to — exact commands, order mein
 
-1. **Ye Grafana wali VM ka terminal hai**, yahan Kafka
+1. **Ye Kafka wali VM ka terminal hai**, yahan Kafka
    broker start kar raha hun:
-   `KAFKA_BIND=172.31.20.52 KAFKA_ADVERTISED_HOST=172.31.20.52 docker compose -f kafka/docker-compose.monitoring-server.yml up -d`
+   
+
+```bash
+KAFKA_BIND=172.31.20.52 KAFKA_ADVERTISED_HOST=172.31.20.52 docker compose -f kafka/docker-compose.kafka-server.yml up -d
+```
+
 2. **Ye main app wali VM ke terminal par run kar raha
    hun** (async mode):
-   `KAFKA_LIKES_ENABLED=true KAFKA_BOOTSTRAP_SERVERS=172.31.20.52:9092 MONGO_URI="mongodb://172.31.18.35:27017,172.31.24.99:27017,172.31.24.99:27018/?replicaSet=rs0&readPreference=secondaryPreferred" REDIS_URL=redis://172.31.18.35:6379/0 uvicorn main:app --host 0.0.0.0 --port 8000`
+   
+
+```bash
+KAFKA_LIKES_ENABLED=true KAFKA_BOOTSTRAP_SERVERS=172.31.20.52:9092 MONGO_URI="mongodb://172.31.18.35:27017,172.31.28.7:27017/?replicaSet=rs0&readPreference=secondaryPreferred" REDIS_URL=redis://172.31.27.91:6379/0 uvicorn main:app --host 0.0.0.0 --port 8000
+```
+
    Sync naapna ho to sirf `KAFKA_LIKES_ENABLED=false`.
-3. **Ye database wali VM ka terminal hai**, yahan
+3. **Ye main app wali VM ka terminal hai**, yahan
    consumer chala raha hun:
-   `MONGO_URI="mongodb://172.31.18.35:27017,172.31.24.99:27017,172.31.24.99:27018/?replicaSet=rs0" KAFKA_BOOTSTRAP_SERVERS=172.31.20.52:9092 REDIS_URL=redis://172.31.18.35:6379/0 python3 consumer.py`
+   
+
+```bash
+MONGO_URI="mongodb://172.31.18.35:27017,172.31.28.7:27017/?replicaSet=rs0" KAFKA_BOOTSTRAP_SERVERS=172.31.20.52:9092 REDIS_URL=redis://172.31.27.91:6379/0 python3 consumer.py
+```
+
 4. **Ye mera stress server hai, yahan main k6 ki command
    run kar raha hun:**
-   `k6 run -e BASE_URL=http://172.31.24.99:8000 -e VUS=100 -e DURATION=20s -e USERNAME=<user> -e PASSWORD=<pass> -e POST_ID=<id> load-testing/kafka-likes.js`
+   
+
+```bash
+k6 run -e BASE_URL=http://172.31.24.99:8000 -e VUS=100 -e DURATION=20s -e USERNAME=<user> -e PASSWORD=<pass> -e POST_ID=<id> load-testing/kafka-likes.js
+```
+
    VUS 10 → 50 → 100 → 200 barhao, har run se pehle
    `free -m` app wali VM par dekho.
-5. **Ye Grafana wali VM ka terminal hai**, yahan lag
+5. **Ye Kafka wali VM ka terminal hai**, yahan lag
    dekh raha hun:
-   `docker exec social-lab-kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server 172.31.20.52:9092 --describe --group likes-group`
+   
+
+```bash
+docker exec social-lab-kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server 172.31.20.52:9092 --describe --group likes-group
+```
+
 
 Load test mein `RATE_LIMIT_ENABLED=false` rakha tha
 warna login rate limit naap bigaar deta — production
@@ -106,14 +134,14 @@ mein rate limit on rehta hai.
 App, consumer, Kafka band (`down -v`), test user/post/
 sessions delete, counts wapas **users 10,002, posts 0,
 sessions 0**, rs0 healthy, Prometheus/Grafana chalte
-rahe. Raw: [results/cleanup-counts-output.txt](results/cleanup-counts-output.txt)
+rahe. Raw: `results/` (supporting raw evidence)
 
 Grafana screenshot nahi ban saka: image renderer plugin
 installed nahi (`No image renderer available`) aur
 headless browser maujood nahi tha. Dashboard ke metrics
 Prometheus se verify kiye (`up=1`, target
 172.31.24.99:8000 healthy) —
-[results/prometheus-evidence.txt](results/prometheus-evidence.txt).
+`results/` (supporting raw evidence).
 Nakli screenshot nahi banaya.
 
 ## Architect ka faisla
@@ -186,3 +214,38 @@ BASE_URL=http://172.31.24.99:8000 VUS=50 DURATION=30s USERNAME=<user> PASSWORD=<
 
 Cleanup: test user/post delete, users 110,002, posts 0.
 Raw: [`results/`](results/).
+
+## Commands — copy-paste, har VM labelled
+
+**Database wali VM ka terminal** (172.31.18.35):
+
+```bash
+docker compose -f docker-compose.database-server.yml up -d
+```
+
+**Ye cache wali VM ka terminal hai** (172.31.27.91, sirf Redis):
+
+```bash
+docker compose -f docker-compose.cache-server.yml up -d
+```
+
+**Ye Grafana wali VM ka terminal hai, yahan dashboard ke metrics aa rahe hain** (172.31.25.94):
+
+```bash
+docker compose -f docker-compose.monitoring-server.yml up -d
+```
+
+**Ye main app wali VM ke terminal par run kar raha hun** (172.31.24.99, sirf app, dono cores):
+
+```bash
+FILTER_ENABLED=true FILTER_CAPACITY=120000 BCRYPT_ROUNDS=12 RATE_LIMIT_ENABLED=true MONGO_URI='mongodb://172.31.18.35:27017,172.31.28.7:27017/?replicaSet=rs0' REDIS_URL=redis://172.31.27.91:6379/0 KAFKA_BOOTSTRAP_SERVERS=172.31.20.52:9092 .venv/bin/uvicorn main:app --host 0.0.0.0 --port 8000 --workers 2
+```
+
+**Ye mera stress server hai, yahan main k6 ki command run kar raha hun** (172.31.24.157):
+
+```bash
+BASE_URL=http://172.31.24.99:8000 VUS=50 DURATION=30s k6 run --quiet load-testing/feed-cache.js
+```
+
+Raw outputs sirf supporting evidence hain, asal numbers upar wali
+tables mein hain: [`results/`](results/) (jahan maujood ho).
