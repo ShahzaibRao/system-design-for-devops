@@ -169,3 +169,59 @@ counters dono taraf note karo.
   feed mein chand lamhay dair se dikh sakti hai. Cache
   invalidation ke bawajood ye window rehta hai; qabool
   karna product ka faisla hai.
+
+
+## Scale measurement — asal headline (fresh fleet, 2026-12-18)
+
+Har VM **2 core / 913MB RAM**: app 172.31.24.99 (`--workers 2`),
+**database 172.31.18.35 (PRIMARY)**, **replica 172.31.28.7
+(SECONDARY + ARBITER, is chapter ke liye alag machine)**,
+cache 172.31.27.91, monitoring 172.31.25.94, stress
+172.31.24.157. **200,000 posts**, 50 users, 30s, feed cache band.
+
+| readPreference | Req/s | Avg | p95 | Primary query delta | Secondary query delta | Primary bytesOut delta |
+|---|---|---|---|---|---|---|
+| primary | 228.5 | 218.3ms | 316.3ms | **+6,879** | +58 | +27.8 MB |
+| **secondaryPreferred** | 233.1 | 214.0ms | 301.5ms | **+0** | **+7,023** | **+162 KB** |
+
+Imaandari: rate taqreeban wahi hai — rukawat app CPU hai, database
+nahi. Faida bojh baantna hai: saari reads secondary par, primary
+writes ke liye halka, primary se nikalne wala data 27.8 MB se
+162 KB.
+
+### Failover saboot
+
+Primary container stop → 15s baad feed **HTTP 200, 8ms**,
+secondary PRIMARY ban gaya. Primary wapas start → dobara PRIMARY,
+secondary apni jagah. Raw: [`results/failover.txt`](results/failover.txt).
+
+![App feed](images/app-feed.png)
+
+### Commands, tartib se, har VM labelled
+
+**Database wali VM ka terminal** (172.31.18.35, PRIMARY):
+
+```bash
+docker compose -f docker-compose.database-server.yml up -d
+```
+
+**Ye replica wali VM ka terminal hai** (172.31.28.7, SECONDARY + ARBITER):
+
+```bash
+docker compose -f docker-compose.replica-server.yml up -d
+```
+
+**Ye main app wali VM ke terminal par run kar raha hun** (172.31.24.99):
+
+```bash
+FILTER_ENABLED=true FILTER_CAPACITY=120000 BCRYPT_ROUNDS=12 RATE_LIMIT_ENABLED=true MONGO_URI='mongodb://172.31.18.35:27017,172.31.28.7:27017/?replicaSet=rs0&readPreference=secondaryPreferred' REDIS_URL=redis://172.31.27.91:6379/0 FEED_CACHE_ENABLED=false .venv/bin/uvicorn main:app --host 0.0.0.0 --port 8000 --workers 2
+```
+
+**Ye mera stress server hai, yahan main k6 ki command run kar raha hun** (172.31.24.157):
+
+```bash
+BASE_URL=http://172.31.24.99:8000 VUS=50 DURATION=30s k6 run --quiet load-testing/feed-cache.js
+```
+
+Cleanup: 200,000 posts delete, users 110,002, replica set chalta
+rehta hai. Raw: [`results/`](results/).

@@ -1,13 +1,8 @@
 global:
   scrape_interval: 5s
-
 scrape_configs:
   - job_name: "social-lab"
     static_configs:
-      # App aur Prometheus aik hi machine par hon to ye target hai:
-      # container host machine ko host.docker.internal se dekhta hai.
-      # Recording/production topology mein Prometheus alag
-      # monitoring-server par hota hai, wahan target app-server ka
-      # private IP hota hai, jaise 172.31.17.215:8000.
-      # Sirf ye aik line badalti hai, baaki sab waisa hi rehta hai.
-      - targets: ["host.docker.internal:8000"]
+      # Prometheus Grafana wali VM (monitoring-server 172.31.25.94) par hai,
+      # app alag VM par hai, is liye target app ka private IP hai.
+      - targets: ["172.31.24.99:8000"]

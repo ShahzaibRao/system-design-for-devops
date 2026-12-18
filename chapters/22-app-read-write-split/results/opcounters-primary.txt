@@ -1,0 +1,6 @@
+readPreference=primary opcounters BEFORE
+primary query 65 insert 200002 network bytesOut 125390372 bytesIn 37621162
+secondary query 56 insert 1 network bytesOut 95573 bytesIn 38596
+readPreference=primary opcounters AFTER
+primary query 6944 insert 200002 network bytesOut 153210015 bytesIn 39451060
+secondary query 114 insert 1 network bytesOut 249494 bytesIn 82463

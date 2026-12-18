@@ -1,0 +1,9 @@
+FAILOVER test 2026-12-18T05:27:09+00:00
+primary container stop (database wali VM ka terminal)
+social-lab-mongo
+feed during failover HTTP 200 time 0.008439s
+{"status":"ok","app":"social-lab"}
+[('172.31.18.35:27017', '(not reachable/healthy)'), ('172.31.28.7:27017', 'PRIMARY'), ('172.31.28.7:27018', 'ARBITER')]
+primary container start wapas
+social-lab-mongo
+[('172.31.18.35:27017', 'PRIMARY'), ('172.31.28.7:27017', 'SECONDARY'), ('172.31.28.7:27018', 'ARBITER')]
