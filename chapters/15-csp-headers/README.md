@@ -60,14 +60,21 @@ Flag `CSP_ENABLED` (default true). Off ho to header gayab,
 purana behaviour — farq live dikhane ke liye hai, production
 mein off kabhi mat rakho.
 
-## Step 3 — Naapa hua nateeja (fleet, 2026-12-17)
+## Step 3 — Naapa hua nateeja (fresh fleet, 2026-12-18)
+
+Fresh 7-VM fleet (2026-12-18): app wali VM par sirf app
+(2 workers), database wali VM par MongoDB primary, replica
+wali par copy, cache wali par Redis, monitoring wali par
+Prometheus+Grafana, stress wali par k6, Kafka wali aage ke
+liye. Sab 2-core/913MB, private IP se baat.
+
 
 | Check | Pehle | Baad mein |
 |---|---|---|
 | CSP header page par | nahi | poori policy, 200 |
 | CSP header API/root/static par | nahi | policy har jawab par (405 par bhi) |
 | Normal flow signup→logout | chalta tha | 201/200/post/like/comment/view unique 1/refresh/logout sab chala |
-| Feed timing | — | 200, 3.8ms |
+| Feed timing | — | 200, 5.0ms (login 296.8ms bcrypt) |
 | csp-test page (inline script) | header nahi, script chale ga | header maujood — browser inline script nahi chalaye ga* |
 | Flag off | — | header gayab, inline script chal jaye ga* |
 
@@ -87,10 +94,11 @@ private window lazmi hai, log mein 200 dikhna chahiye 304
 nahi. Aur pehle header curl se check karo ke flag-off server
 asal mein chal raha hai, niyat par bharosa mat karo.
 
-Timings app-server curl samples, k6 nahi (stress/monitoring
-band; `load-testing/csp.js` tayyar hai, CSP on vs off
-before/after). Cleanup: users 10,002, posts 0, sessions 0,
-refresh 0, used 0, Redis keys 0, app band.
+CSP off par header /, feed API, health aur 405 — kahin nahi
+tha. CSP on par poori policy har jawab par hai. Audit: 3
+external script tags, inline handler/style none, innerHTML
+none, external URL none, element.style feed2/login3/signup3
+(CSSOM, CSP isay nahi rokta). Test user/post cleanup delete.
 
 ## Chalana
 
