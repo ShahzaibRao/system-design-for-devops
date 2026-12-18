@@ -1,5 +1,5 @@
 # YE FILE APP WALI VM (app-server) PAR CHALTI HAI — secondary + arbiter.
-# Hamari fleet: app-server private IP 172.31.17.215.
+# Hamari fleet: app-server private IP 172.31.24.99.
 # Secondary data ki doosri copy hai; arbiter data nahi rakhta,
 # sirf election mein vote deta hai. Teen votes is liye chahiye
 # ke majority (2) hamesha saaf bane — 2 members mein aik gir
