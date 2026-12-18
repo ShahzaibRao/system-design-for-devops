@@ -36,7 +36,7 @@ counter ki series tab tak exist hi nahi karti jab tak pehli dafa
 wo wala check na ho jaye. Target UP ka matlab hai scrape chal raha
 hai, data generate karna tumhara kaam hai.
 
-## Prometheus + Grafana (docker-compose.yml)
+## Prometheus + Grafana (docker-compose.monitoring-server.yml)
 
 Sirf Prometheus aur Grafana compose mein hain. App uvicorn se host
 par, MongoDB alag database-server par.
@@ -56,13 +56,7 @@ par, MongoDB alag database-server par.
   checks total by outcome, duration p95, duration count.
   Dashboard as code — git mein hai, dobara banana nahi parta.
 
-**Topology ki imaandari:** test ke waqt Prometheus/Grafana app-server
-par hi thay kyunke monitoring-server band tha. Recording/production
-topology mein ye compose monitoring-server par chalega aur
-`observability/prometheus.yml` ka target `host.docker.internal:8000`
-ki jagah app-server ka private IP ho ga, jaise `172.31.17.215:8000`.
-Sirf aik line badlegi. Wajah: monitoring app ki CPU/RAM na khaye,
-aur app gir jaye to bhi metrics ki history doosri machine par mehfooz rahe.
+**Topology (fresh fleet 2026-12-18):** Prometheus+Grafana monitoring-server (172.31.25.94) par hain, target app-server ka private IP `172.31.24.99:8000` hai, target UP verify kiya gaya. Monitoring app ki CPU nahi khaati, app gir jaye to bhi history doosri machine par mehfooz hai.
 
 Aik asal ghalti jo test mein hui: config files ki permission `660`
 thi, Prometheus container `nobody` user se chalta hai, file parh nahi
@@ -89,14 +83,7 @@ docker run --rm --network host \
   grafana/k6:latest run /scripts/check-username.js
 ```
 
-**Topology ki imaandari:** test mein k6 bhi app-server par chala
-(stress-testing server band tha). Recording mein k6 alag
-stress-testing server par chalega aur `BASE_URL` app-server ka
-private IP ho ga. Load bhejne wala aur load lene wala aik hi chhoti
-machine par hon to dono aik doosray ki CPU khaate hain aur numbers
-ganday ho jate hain. Neeche walay numbers is liye "app-server par
-naapay gaye" likhe hain — alag machines par latency aur behtar
-aane ki umeed hai, lekin dawa wahi karo jo naapa hai.
+**Topology:** k6 stress-testing server (172.31.24.157) par chalta hai, `BASE_URL=http://172.31.24.99:8000` app ka private IP hai. Load bhejne wala aur lene wala alag machinein hain, numbers saaf hain.
 
 Note: 10 VU aur 0.1s sleep ka matlab hai zyada se zyada ~100 req/s.
 Rate is test ki design se bandhi hui hai, is liye ON/OFF mein rate
@@ -120,7 +107,7 @@ curl -s "http://127.0.0.1:9090/api/v1/query?query=sociallab_username_check_total
 # Grafana: http://127.0.0.1:3000  (admin / tumhara env wala password)
 ```
 
-## Asal measurement (fleet par verify kiya gaya, 2026-12-17)
+## Purani chhoti measurement (labelled history, 2026-12-17)
 
 App, Prometheus, Grafana aur k6 — chaaron app-server (2 CPU, 913Mi
 RAM) par thay, MongoDB database-server par alag machine mein,
@@ -158,45 +145,6 @@ is liye OFF zyada sust hua (har query network par) aur filter ka
 faida zyada saaf dikha. Numbers machine ke saath badalte hain —
 is liye har number ke saath ye likhna zaroori hai ke naapa kahan gaya.
 
-
-## Re-measure (asal chaar machine topology, 2026-12-18)
-
-Is dafa monitoring aur stress-testing machinein chalu theen, to
-naap asal topology par hua: app app-server par, MongoDB
-database-server par, Prometheus + Grafana monitoring-server par
-(scrape target app ka private IP `172.31.17.215:8000`), aur k6
-stress-testing server se `BASE_URL=http://172.31.17.215:8000`.
-Wahi script, wahi params dono taraf: 10 VU, 30s, sleep 0.1,
-80% khaali naam / 20% liye hue naam. Pehle filter OFF, phir ON.
-
-| k6 username check (stress VM se) | Filter OFF | Filter ON |
-|---|---|---|
-| Iterations | 2849 | 2905 |
-| Rate | 94.68 req/s | 96.51 req/s |
-| Avg latency | 4.6ms | 2.77ms |
-| p90 latency | 7.16ms | 4.41ms |
-| p95 latency | 8.24ms | 5.35ms |
-| Max latency | 40.66ms | 51.55ms |
-| Errors / failed checks | 0% | 0% |
-| DB hits | 2849/2849 (100%) | 553/2905 (19.0%) |
-| Filter ne bachaye | 0 | 2352 (81.0%) |
-| False positives | — | 30/2382 (1.26%) |
-
-Checks dono taraf 100% pass hue. Kahani wahi hai jo app-server
-walay naap mein thi, ab saaf topology par bhi: filter ON par
-average latency kam, aur database par load 100% se 19% reh gaya.
-
-Grafana dashboard load se pehle (asal Grafana, monitoring-server):
-
-![Grafana dashboard k6 load se pehle](images/grafana-before-k6.png)
-
-Grafana dashboard OFF phir ON load ke darmiyan/baad — pehle
-`db_available` upar hai (har khaali naam database tak gaya), phir
-app restart ke baad `filter_no_db` uth'ta hai aur database wali
-lines gir jati hain:
-
-![Grafana dashboard k6 OFF aur ON load ke baad](images/grafana-after-k6-off-on.png)
-
 ## Kamzoriyan baaki
 
 - Metrics sirf username check ke hain. Signup/login ki latency aur
@@ -207,3 +155,80 @@ lines gir jati hain:
 - Login par rate limit abhi bhi nahi hai.
 - Prometheus ki retention sirf 2 din hai (chhoti machine). Lambi
   history chahiye to disk aur retention barhao.
+
+
+## Scale measurement — asal headline (fresh fleet, 2026-12-18)
+
+Har VM **2 core / 913MB RAM**, koi stacking nahi:
+
+```mermaid
+flowchart LR
+    S["Stress server<br/>172.31.24.157<br/>sirf k6"] --> A["App wali VM<br/>172.31.24.99<br/>sirf app, --workers 2"]
+    A --> D["Database wali VM<br/>172.31.18.35<br/>sirf MongoDB"]
+    M["Grafana wali VM<br/>172.31.25.94<br/>Prometheus + Grafana"] -->|"scrape 172.31.24.99:8000/metrics"| A
+```
+
+Users 110,002, mix 90% khaali / 10% liye hue, 30s, sleep nahi.
+
+| Users (VU) | Filter | Req/s | Avg | p90 | p95 | Errors |
+|---|---|---|---|---|---|---|
+| 100 | OFF | 1,289 | 77.3ms | 91.9ms | 121.1ms | 0% |
+| 100 | **ON** | **1,846** | **53.1ms** | **57.6ms** | **95.9ms** | 0% |
+| 200 | OFF | 1,192 | 167.2ms | 212.9ms | 223.5ms | 0% |
+| 200 | **ON** | **1,775** | **112.2ms** | **151.0ms** | **166.4ms** | 0% |
+
+### Data / bandwidth
+
+| Run (30s) | Checks | k6 received / sent | DB data per 1,000 checks |
+|---|---|---|---|
+| OFF 100VU | 38,720 | 6.6 MB / 5.2 MB | 418 KB |
+| ON 100VU | 56,620 | 9.7 MB / 7.5 MB | **57 KB (7.3x kam)** |
+
+Method: database VM interface counters pehle/baad; k6 bytes verbatim raw mein.
+
+### Grafana asal screenshots (SSH tunnel + headless Chromium)
+
+Load se pehle dashboard khaali:
+
+![Grafana before k6](images/grafana-before-k6.png)
+
+Filter OFF load ke baad (saari ginti database wali line mein):
+
+![Grafana after filter OFF](images/grafana-after-filter-off.png)
+
+Filter ON load ke baad (neeli `filter_no_db` line zyada tar checks le gayi):
+
+![Grafana after filter ON](images/grafana-after-filter-on.png)
+
+Imaandari: app `--workers 2` hai, har worker ke apnay counters;
+Prometheus aik scrape mein aik worker ko milta hai, is liye Grafana
+ginti kul k6 checks se kam dikhti hai. Kul numbers k6 ke hain,
+graph raasta dikhata hai.
+
+### Commands, tartib se, har VM labelled
+
+**Ye Grafana wali VM ka terminal hai** (172.31.25.94), yahan dashboard ke metrics aa rahe hain:
+
+```bash
+GRAFANA_ADMIN_PASSWORD=apna-password docker compose -f docker-compose.monitoring-server.yml up -d
+```
+
+**Ye main app wali VM ke terminal par run kar raha hun** (172.31.24.99):
+
+```bash
+FILTER_ENABLED=false FILTER_CAPACITY=120000 MONGO_URI=mongodb://172.31.18.35:27017 .venv/bin/uvicorn main:app --host 0.0.0.0 --port 8000 --workers 2
+```
+
+**Ye mera stress server hai, yahan main k6 ki command run kar raha hun** (172.31.24.157):
+
+```bash
+BASE_URL=http://172.31.24.99:8000 VUS=100 DURATION=30s k6 run --quiet load-testing/check-username-scale.js
+```
+
+**Database wali VM ka terminal** (172.31.18.35), sirf MongoDB:
+
+```bash
+docker compose -f docker-compose.database-server.yml up -d
+```
+
+Raw supporting evidence: [`results/`](results/) mein k6 + counters files.

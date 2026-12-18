@@ -1,0 +1,15 @@
+# YE FILE DATABASE WALI VM (database-server, private 172.31.18.35) PAR CHALTI HAI.
+# Chapter 05 Observability — sirf MongoDB yahan hai. App isay mongodb://172.31.18.35:27017 se milti hai.
+services:
+  mongo:
+    image: mongo:7
+    container_name: social-lab-mongo
+    ports:
+      - "172.31.18.35:27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    command: ["--wiredTigerCacheSizeGB", "0.25"]
+    mem_limit: 640m
+    restart: unless-stopped
+volumes:
+  mongo_data:
