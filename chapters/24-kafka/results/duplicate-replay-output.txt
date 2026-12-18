@@ -1,0 +1,12 @@
+=== duplicate replay 5000 same events 2026-12-18T03:55:15Z
+sent 5000 events seconds=0.35 events_per_sec=14196
+=== after duplicate drain 2026-12-18T03:55:57Z
+liked_by count 5001 burst_users 5000
+5000
+skip duplicate like burst_user_4998 on 6b24ac87d6821a4c53fcc265
+skip duplicate like burst_user_4999 on 6b24ac87d6821a4c53fcc265
+               total        used        free      shared  buff/cache   available
+Mem:             913         540          96           2         277         217
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                             HOST            CLIENT-ID
+likes-group     post-likes      0          44922           44922           0               kafka-python-2.2.2-51fbd181-c339-4d9d-b62d-c29d1ce44aa5 /172.31.25.45   kafka-python-2.2.2               total        used        free      shared  buff/cache   available
+Mem:             913         632         108           2         173         133

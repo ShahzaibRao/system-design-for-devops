@@ -1,0 +1,13 @@
+=== burst: consumer DOWN, baseline count, 5000 distinct events 2026-12-18T03:53:53Z
+sent 5000 events seconds=0.36 events_per_sec=14025
+               total        used        free      shared  buff/cache   available
+Mem:             913         204         365           2         344         561
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG 
+Consumer group 'likes-group' has no active members.
+            CONSUMER-ID     HOST            CLIENT-ID
+likes-group     post-likes      0          34922           39922           5000            -               -               -social-lab-kafka 366.4MiB / 512MiB
+social-lab-grafana 58.62MiB / 384MiB
+social-lab-prometheus 21.67MiB / 256MiB
+               total        used        free      shared  buff/cache   available
+Mem:             913         633          84           2         195         131

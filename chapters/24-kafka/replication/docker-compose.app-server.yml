@@ -1,0 +1,41 @@
+# YE FILE APP WALI VM (app-server) PAR CHALTI HAI — secondary + arbiter.
+# Hamari fleet: app-server private IP 172.31.17.215.
+# Secondary data ki doosri copy hai; arbiter data nahi rakhta,
+# sirf election mein vote deta hai. Teen votes is liye chahiye
+# ke majority (2) hamesha saaf bane — 2 members mein aik gir
+# jaye to baaki aik akela primary nahi ban sakta.
+# Hadd imaandari se: hamaray paas 2 machines hain, is liye
+# secondary aur arbiter aik hi machine par hain. Database
+# machine gir jaye to election ho jaye gi (secondary+arbiter
+# majority), lekin app machine gir jaye to primary majority
+# kho de ga aur writes ruk jayen gi. Production mein teeno
+# members alag machines/AZ mein hote hain.
+#   MONGO_BIND=<private-ip> docker compose -f replication/docker-compose.app-server.yml up -d
+services:
+  mongo2:
+    image: mongo:7
+    container_name: social-lab-mongo2
+    ports:
+      - "${MONGO_BIND:-127.0.0.1}:27017:27017"
+    volumes:
+      - mongo2_data:/data/db
+    command: ["--replSet", "rs0", "--wiredTigerCacheSizeGB", "0.25", "--bind_ip_all"]
+    mem_limit: 448m
+    restart: unless-stopped
+
+  mongo3:
+    image: mongo:7
+    container_name: social-lab-mongo3
+    ports:
+      - "${MONGO_BIND:-127.0.0.1}:27018:27017"
+    volumes:
+      - mongo3_data:/data/db
+    command: ["--replSet", "rs0", "--wiredTigerCacheSizeGB", "0.25", "--bind_ip_all"]
+    mem_limit: 192m
+    restart: unless-stopped
+
+volumes:
+  mongo2_data:
+    name: social-lab-mongo2-data
+  mongo3_data:
+    name: social-lab-mongo3-data

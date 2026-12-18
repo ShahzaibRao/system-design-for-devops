@@ -1,0 +1,30 @@
+
+     ✓ like 200
+
+     █ setup
+
+       ✓ login 200
+
+     checks.........................: 100.00% 4433 out of 4433
+     data_received..................: 2.4 MB  116 kB/s
+     data_sent......................: 1.9 MB  93 kB/s
+     http_req_blocked...............: avg=25.95µs  min=1.86µs  med=4.72µs   max=4.12ms   p(90)=6.41µs   p(95)=7.62µs  
+     http_req_connecting............: avg=20µs     min=0s      med=0s       max=4.05ms   p(90)=0s       p(95)=0s      
+     http_req_duration..............: avg=226.2ms  min=76.75ms med=221.28ms max=468.36ms p(90)=279.66ms p(95)=300.06ms
+       { expected_response:true }...: avg=226.2ms  min=76.75ms med=221.28ms max=468.36ms p(90)=279.66ms p(95)=300.06ms
+   ✓ http_req_failed................: 0.00%   0 out of 4433
+     http_req_receiving.............: avg=837.29µs min=25.93µs med=224.2µs  max=34.5ms   p(90)=1.48ms   p(95)=4.54ms  
+     http_req_sending...............: avg=29.6µs   min=7.33µs  med=23.89µs  max=796.81µs p(90)=31.09µs  p(95)=37.56µs 
+     http_req_tls_handshaking.......: avg=0s       min=0s      med=0s       max=0s       p(90)=0s       p(95)=0s      
+     http_req_waiting...............: avg=225.33ms min=76.1ms  med=220.49ms max=468.14ms p(90)=278.98ms p(95)=299.91ms
+     http_reqs......................: 4433    217.157911/s
+     iteration_duration.............: avg=226.38ms min=76.87ms med=221.44ms max=468.53ms p(90)=279.75ms p(95)=300.29ms
+     iterations.....................: 4432    217.108925/s
+     vus............................: 50      min=50           max=50
+     vus_max........................: 50      min=50           max=50
+
+               total        used        free      shared  buff/cache   available
+Mem:             913         191         399           2         322         574
+               total        used        free      shared  buff/cache   available
+Mem:             913         447          84           2         382         317
+ 03:47:06 up 35 min,  0 users,  load average: 1.35, 0.36, 0.14

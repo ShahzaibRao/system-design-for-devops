@@ -1,0 +1,40 @@
+=== cleanup ch24 2026-12-18T03:56:34Z
+ Container social-lab-kafka  Stopping
+ Container social-lab-kafka  Stopped
+ Container social-lab-kafka  Removing
+ Container social-lab-kafka  Removed
+ Volume social-lab-kafka-data  Removing
+ Network ubuntu_default  Removing
+ Volume social-lab-kafka-data  Removed
+ Network ubuntu_default  Removed
+social-lab-grafana Up 40 minutes
+social-lab-prometheus Up 40 minutes
+               total        used        free      shared  buff/cache   available
+Mem:             913         291         357           2         264         474
+               total        used        free      shared  buff/cache   available
+Mem:             913         182         385           2         346         583
+=== cleanup retry bracket trick 2026-12-18T03:56:48Z
+consumer-stopped
+social-lab-mongo Up 44 minutes
+social-lab-redis Up 11 minutes
+               total        used        free      shared  buff/cache   available
+Mem:             913         504         100           2         309         253
+app-stopped
+post deleted 1
+user deleted 1
+users 10002
+posts 0
+follows 0
+sessions 11
+refresh_tokens 11
+[('172.31.25.45:27017', 'SECONDARY'), ('172.31.17.215:27017', 'PRIMARY'), ('172.31.17.215:27018', 'ARBITER')]
+social-lab-mongo2 Up 44 minutes
+social-lab-mongo3 Up 44 minutes
+               total        used        free      shared  buff/cache   available
+Mem:             913         614          93           2         206         150
+sessions deleted 11
+refresh deleted 11
+users 10002
+posts 0
+sessions 0
+refresh_tokens 0

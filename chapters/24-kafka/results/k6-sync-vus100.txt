@@ -1,0 +1,33 @@
+=== k6 SYNC VUS=100 2026-12-18T03:47:49Z
+Warning: Permanently added '16.170.231.244' (ED25519) to the list of known hosts.
+
+     ✓ like 200
+
+     █ setup
+
+       ✓ login 200
+
+     checks.........................: 100.00% 4673 out of 4673
+     data_received..................: 2.5 MB  122 kB/s
+     data_sent......................: 2.0 MB  98 kB/s
+     http_req_blocked...............: avg=243.36µs min=1.84µs   med=3.69µs   max=20.46ms  p(90)=6.45µs   p(95)=12.46µs 
+     http_req_connecting............: avg=235.43µs min=0s       med=0s       max=20.4ms   p(90)=0s       p(95)=0s      
+     http_req_duration..............: avg=430.41ms min=255.06ms med=424.91ms max=763.3ms  p(90)=501.27ms p(95)=533.33ms
+       { expected_response:true }...: avg=430.41ms min=255.06ms med=424.91ms max=763.3ms  p(90)=501.27ms p(95)=533.33ms
+   ✓ http_req_failed................: 0.00%   0 out of 4673
+     http_req_receiving.............: avg=26.6ms   min=53.2µs   med=22.48ms  max=109.44ms p(90)=49.02ms  p(95)=60.7ms  
+     http_req_sending...............: avg=42.81µs  min=7.36µs   med=14.86µs  max=10.41ms  p(90)=31.6µs   p(95)=42.89µs 
+     http_req_tls_handshaking.......: avg=0s       min=0s       med=0s       max=0s       p(90)=0s       p(95)=0s      
+     http_req_waiting...............: avg=403.76ms min=242.01ms med=396.22ms max=682.97ms p(90)=470.34ms p(95)=505.06ms
+     http_reqs......................: 4673    227.501398/s
+     iteration_duration.............: avg=430.83ms min=255.21ms med=425.43ms max=763.42ms p(90)=501.81ms p(95)=533.48ms
+     iterations.....................: 4672    227.452714/s
+     vus............................: 100     min=100          max=100
+     vus_max........................: 100     min=100          max=100
+
+               total        used        free      shared  buff/cache   available
+Mem:             913         201         389           2         322         564
+               total        used        free      shared  buff/cache   available
+Mem:             913         453          75           2         385         310
+ 03:48:15 up 36 min,  0 users,  load average: 1.20, 0.51, 0.21
+{"status":"ok","app":"social-lab"}

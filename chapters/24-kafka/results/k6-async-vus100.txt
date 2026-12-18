@@ -1,0 +1,32 @@
+=== k6 ASYNC VUS=100 2026-12-18T03:50:59Z
+
+     ✓ like 200
+
+     █ setup
+
+       ✓ login 200
+
+     checks.........................: 100.00% 5133 out of 5133
+     data_received..................: 2.7 MB  134 kB/s
+     data_sent......................: 2.2 MB  108 kB/s
+     http_req_blocked...............: avg=240.51µs min=1.78µs   med=4.29µs   max=21.66ms  p(90)=6.33µs   p(95)=8.35µs  
+     http_req_connecting............: avg=233.32µs min=0s       med=0s       max=21.59ms  p(90)=0s       p(95)=0s      
+     http_req_duration..............: avg=391.64ms min=155.84ms med=389.86ms max=628.22ms p(90)=456.85ms p(95)=477.65ms
+       { expected_response:true }...: avg=391.64ms min=155.84ms med=389.86ms max=628.22ms p(90)=456.85ms p(95)=477.65ms
+   ✓ http_req_failed................: 0.00%   0 out of 5133
+     http_req_receiving.............: avg=3.14ms   min=26.76µs  med=961.83µs max=87.81ms  p(90)=5.84ms   p(95)=15.85ms 
+     http_req_sending...............: avg=38.72µs  min=7.41µs   med=20.01µs  max=3.68ms   p(90)=29.47µs  p(95)=35.43µs 
+     http_req_tls_handshaking.......: avg=0s       min=0s       med=0s       max=0s       p(90)=0s       p(95)=0s      
+     http_req_waiting...............: avg=388.45ms min=142.62ms med=387.93ms max=626ms    p(90)=454.47ms p(95)=476.01ms
+     http_reqs......................: 5133    250.081841/s
+     iteration_duration.............: avg=392.05ms min=161.88ms med=390.06ms max=628.36ms p(90)=457.03ms p(95)=477.85ms
+     iterations.....................: 5132    250.03312/s
+     vus............................: 100     min=100          max=100
+     vus_max........................: 100     min=100          max=100
+
+               total        used        free      shared  buff/cache   available
+Mem:             913         192         397           2         323         573
+               total        used        free      shared  buff/cache   available
+Mem:             913         483          67           2         363         281
+ 03:51:25 up 39 min,  0 users,  load average: 1.39, 0.70, 0.31
+{"status":"ok","app":"social-lab"}

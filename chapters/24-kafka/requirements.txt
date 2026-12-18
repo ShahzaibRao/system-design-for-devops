@@ -1,0 +1,7 @@
+fastapi
+uvicorn[standard]
+bcrypt==5.0.0
+pymongo
+prometheus-client
+redis
+kafka-python-ng==2.2.2

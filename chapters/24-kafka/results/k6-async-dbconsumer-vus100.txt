@@ -1,0 +1,28 @@
+=== k6 ASYNC consumer-on-db VUS=100 2026-12-18T03:53:19Z
+
+     ✓ like 200
+
+     █ setup
+
+       ✓ login 200
+
+     checks.........................: 100.00% 6064 out of 6064
+     data_received..................: 3.2 MB  158 kB/s
+     data_sent......................: 2.6 MB  127 kB/s
+     http_req_blocked...............: avg=185.92µs min=1.82µs   med=3.55µs   max=20.44ms  p(90)=6.12µs   p(95)=10.06µs 
+     http_req_connecting............: avg=175.84µs min=0s       med=0s       max=20.38ms  p(90)=0s       p(95)=0s      
+     http_req_duration..............: avg=331.16ms min=149.8ms  med=325.28ms max=501.33ms p(90)=386.63ms p(95)=403.84ms
+       { expected_response:true }...: avg=331.16ms min=149.8ms  med=325.28ms max=501.33ms p(90)=386.63ms p(95)=403.84ms
+   ✓ http_req_failed................: 0.00%   0 out of 6064
+     http_req_receiving.............: avg=18.19ms  min=87.45µs  med=16.18ms  max=92.62ms  p(90)=30.06ms  p(95)=35.06ms 
+     http_req_sending...............: avg=39.65µs  min=7.43µs   med=13.58µs  max=14.79ms  p(90)=28.25µs  p(95)=35.49µs 
+     http_req_tls_handshaking.......: avg=0s       min=0s       med=0s       max=0s       p(90)=0s       p(95)=0s      
+     http_req_waiting...............: avg=312.92ms min=130.4ms  med=307.72ms max=480.44ms p(90)=368.58ms p(95)=383.73ms
+     http_reqs......................: 6064    296.151573/s
+     iteration_duration.............: avg=331.5ms  min=153.49ms med=325.46ms max=501.43ms p(90)=387.24ms p(95)=404.72ms
+     iterations.....................: 6063    296.102735/s
+     vus............................: 100     min=100          max=100
+     vus_max........................: 100     min=100          max=100
+
+               total        used        free      shared  buff/cache   available
+Mem:             913         199         390           2         323         566

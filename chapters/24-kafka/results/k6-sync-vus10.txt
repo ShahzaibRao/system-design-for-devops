@@ -1,0 +1,105 @@
+=== k6 SYNC VUS=10 2026-12-18T03:46:16Z
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /home/ubuntu/kafka-likes.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 10 max VUs, 50s max duration (incl. graceful stop):
+              * default: 10 looping VUs for 20s (gracefulStop: 30s)
+
+
+running (01.0s), 10/10 VUs, 146 complete and 0 interrupted iterations
+default   [   3% ] 10 VUs  00.7s/20s
+
+running (02.0s), 10/10 VUs, 396 complete and 0 interrupted iterations
+default   [   8% ] 10 VUs  01.7s/20s
+
+running (03.0s), 10/10 VUs, 643 complete and 0 interrupted iterations
+default   [  13% ] 10 VUs  02.7s/20s
+
+running (04.0s), 10/10 VUs, 880 complete and 0 interrupted iterations
+default   [  18% ] 10 VUs  03.7s/20s
+
+running (05.0s), 10/10 VUs, 1134 complete and 0 interrupted iterations
+default   [  23% ] 10 VUs  04.7s/20s
+
+running (06.0s), 10/10 VUs, 1389 complete and 0 interrupted iterations
+default   [  28% ] 10 VUs  05.7s/20s
+
+running (07.0s), 10/10 VUs, 1636 complete and 0 interrupted iterations
+default   [  33% ] 10 VUs  06.7s/20s
+
+running (08.0s), 10/10 VUs, 1890 complete and 0 interrupted iterations
+default   [  38% ] 10 VUs  07.7s/20s
+
+running (09.0s), 10/10 VUs, 2143 complete and 0 interrupted iterations
+default   [  43% ] 10 VUs  08.7s/20s
+
+running (10.0s), 10/10 VUs, 2393 complete and 0 interrupted iterations
+default   [  48% ] 10 VUs  09.7s/20s
+
+running (11.0s), 10/10 VUs, 2637 complete and 0 interrupted iterations
+default   [  53% ] 10 VUs  10.7s/20s
+
+running (12.0s), 10/10 VUs, 2896 complete and 0 interrupted iterations
+default   [  58% ] 10 VUs  11.7s/20s
+
+running (13.0s), 10/10 VUs, 3148 complete and 0 interrupted iterations
+default   [  63% ] 10 VUs  12.7s/20s
+
+running (14.0s), 10/10 VUs, 3388 complete and 0 interrupted iterations
+default   [  68% ] 10 VUs  13.7s/20s
+
+running (15.0s), 10/10 VUs, 3641 complete and 0 interrupted iterations
+default   [  73% ] 10 VUs  14.7s/20s
+
+running (16.0s), 10/10 VUs, 3895 complete and 0 interrupted iterations
+default   [  78% ] 10 VUs  15.7s/20s
+
+running (17.0s), 10/10 VUs, 4140 complete and 0 interrupted iterations
+default   [  83% ] 10 VUs  16.7s/20s
+
+running (18.0s), 10/10 VUs, 4396 complete and 0 interrupted iterations
+default   [  88% ] 10 VUs  17.7s/20s
+
+running (19.0s), 10/10 VUs, 4639 complete and 0 interrupted iterations
+default   [  93% ] 10 VUs  18.7s/20s
+
+running (20.0s), 10/10 VUs, 4888 complete and 0 interrupted iterations
+default   [  98% ] 10 VUs  19.7s/20s
+
+     ✓ like 200
+
+     █ setup
+
+       ✓ login 200
+
+     checks.........................: 100.00% 4981 out of 4981
+     data_received..................: 2.7 MB  131 kB/s
+     data_sent......................: 2.1 MB  105 kB/s
+     http_req_blocked...............: avg=7.03µs   min=2.07µs  med=4.47µs  max=3.18ms   p(90)=6.03µs  p(95)=6.65µs 
+     http_req_connecting............: avg=1.41µs   min=0s      med=0s      max=1.35ms   p(90)=0s      p(95)=0s     
+     http_req_duration..............: avg=40.04ms  min=14.87ms med=38.85ms max=295.84ms p(90)=52.87ms p(95)=57.96ms
+       { expected_response:true }...: avg=40.04ms  min=14.87ms med=38.85ms max=295.84ms p(90)=52.87ms p(95)=57.96ms
+   ✓ http_req_failed................: 0.00%   0 out of 4981
+     http_req_receiving.............: avg=650.23µs min=26.15µs med=469.4µs max=33.43ms  p(90)=1.36ms  p(95)=1.77ms 
+     http_req_sending...............: avg=24.64µs  min=7.95µs  med=21.69µs max=613.5µs  p(90)=30.18µs p(95)=34.78µs
+     http_req_tls_handshaking.......: avg=0s       min=0s      med=0s      max=0s       p(90)=0s      p(95)=0s     
+     http_req_waiting...............: avg=39.37ms  min=14.15ms med=38.23ms max=295.07ms p(90)=52.2ms  p(95)=57.45ms
+     http_reqs......................: 4981    245.16735/s
+     iteration_duration.............: avg=40.16ms  min=15ms    med=39.03ms max=112.47ms p(90)=52.99ms p(95)=58.17ms
+     iterations.....................: 4980    245.118129/s
+     vus............................: 10      min=10           max=10
+     vus_max........................: 10      min=10           max=10
+
+
+running (20.3s), 00/10 VUs, 4980 complete and 0 interrupted iterations
+default ✓ [ 100% ] 10 VUs  20s
+               total        used        free      shared  buff/cache   available
+Mem:             913         196         394           2         322         569

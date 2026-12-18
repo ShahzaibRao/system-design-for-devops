@@ -1,0 +1,17 @@
+=== count before drain + consumer UP drain 2026-12-18T03:54:17Z
+liked_by count 1 burst_users 0
+consumer-started
+               total        used        free      shared  buff/cache   available
+Mem:             913         299         113           2         501         458
+=== after 45s drain check 2026-12-18T03:55:05Z
+liked_by count 5001 burst_users 5000
+applied like burst_user_4997 on 6b24ac87d6821a4c53fcc265
+applied like burst_user_4998 on 6b24ac87d6821a4c53fcc265
+applied like burst_user_4999 on 6b24ac87d6821a4c53fcc265
+5000
+               total        used        free      shared  buff/cache   available
+Mem:             913         537          77           2         298         219
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                             HOST            CLIENT-ID
+likes-group     post-likes      0          39922           39922           0               kafka-python-2.2.2-51fbd181-c339-4d9d-b62d-c29d1ce44aa5 /172.31.25.45   kafka-python-2.2.2               total        used        free      shared  buff/cache   available
+Mem:             913         636         105           2         172         129

@@ -1,0 +1,34 @@
+=== redis start db + kafka pull mon 2026-12-18T03:45:14Z
+social-lab-redis
+social-lab-mongo Up 33 minutes 172.31.25.45:27017->27017/tcp
+social-lab-redis Up 3 seconds 172.31.25.45:6379->6379/tcp
+               total        used        free      shared  buff/cache   available
+Mem:             913         305         189           2         419         459
+Digest: sha256:fbc7d7c428e3755cf36518d4976596002477e4c052d1f80b5b9eafd06d0fff2f
+Status: Downloaded newer image for apache/kafka:3.9.0
+docker.io/apache/kafka:3.9.0
+               total        used        free      shared  buff/cache   available
+Mem:             913         381          74           2         457         381
+/dev/root       7.6G  4.7G  3.0G  62% /
+=== kafka up mon 2026-12-18T03:45:30Z
+ Network ubuntu_default  Creating
+ Network ubuntu_default  Created
+ Volume social-lab-kafka-data  Creating
+ Volume social-lab-kafka-data  Created
+ Container social-lab-kafka  Creating
+ Container social-lab-kafka  Created
+ Container social-lab-kafka  Starting
+ Container social-lab-kafka  Started
+social-lab-kafka Up 15 seconds 172.31.29.134:9092->9092/tcp
+social-lab-grafana Up 29 minutes 127.0.0.1:3000->3000/tcp
+social-lab-prometheus Up 29 minutes 127.0.0.1:9090->9090/tcp
+social-lab-kafka 283.4MiB / 512MiB 1.65%
+social-lab-grafana 60.8MiB / 384MiB 0.04%
+social-lab-prometheus 23.62MiB / 256MiB 0.03%
+               total        used        free      shared  buff/cache   available
+Mem:             913         671          67           2         174          93
+[2026-12-18 03:45:38,801] INFO [BrokerServer id=1] Transition from STARTING to STARTED (kafka.server.BrokerServer)
+[2026-12-18 03:45:38,801] INFO Kafka version: 3.9.0 (org.apache.kafka.common.utils.AppInfoParser)
+[2026-12-18 03:45:38,801] INFO Kafka commitId: a60e31147e6b01ee (org.apache.kafka.common.utils.AppInfoParser)
+[2026-12-18 03:45:38,801] INFO Kafka startTimeMs: 1797565538801 (org.apache.kafka.common.utils.AppInfoParser)
+[2026-12-18 03:45:38,803] INFO [KafkaRaftServer nodeId=1] Kafka Server started (kafka.server.KafkaRaftServer)

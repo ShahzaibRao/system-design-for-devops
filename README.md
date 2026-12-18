@@ -37,6 +37,7 @@ Har episode mein chaar kaam hote hain: masla samjho, AI se sahi cheez maango, co
 | 21 — Replication + read/write split | [chapters/21-replication](chapters/21-replication) | `ep21-replication` |
 | 22 — App-level read/write split | [chapters/22-app-read-write-split](chapters/22-app-read-write-split) | `ep22-app-read-write-split` |
 | 23 | [Sharding](chapters/23-sharding/) | Hashed vs range shard key, hot shard, distribution naapa gaya |
+| 24 | [Kafka: Async Likes](chapters/24-kafka/) | Sync vs async k6 ramp, burst lag drain, duplicate safety |
 
 ## Kisi chapter ko chalana
 ```bash

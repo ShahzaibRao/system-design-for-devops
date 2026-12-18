@@ -1,0 +1,9 @@
+Warning: Permanently added '16.16.64.127' (ED25519) to the list of known hosts.
+Python 3.10.12
+2.2.2
+               total        used        free      shared  buff/cache   available
+Mem:             913         331         102           2         479         425
+likes consumer started, waiting for events...
+3360
+               total        used        free      shared  buff/cache   available
+Mem:             913         323          97           2         493         434
