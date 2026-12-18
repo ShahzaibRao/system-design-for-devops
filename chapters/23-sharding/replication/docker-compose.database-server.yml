@@ -1,5 +1,5 @@
 # YE FILE DATABASE WALI VM (database-server) PAR CHALTI HAI — replica set primary.
-# Hamari fleet: database-server private IP 172.31.25.45.
+# Hamari fleet: database-server private IP 172.31.18.35.
 # Fleet par MONGO_BIND database-server ka private IP hai, taake
 # MongoDB internet par khula na ho. Local chalao to default
 # 127.0.0.1 hi rehne do.

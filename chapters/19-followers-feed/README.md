@@ -139,3 +139,8 @@ Frontend badla hai to hard refresh (Ctrl+Shift+R) lazmi.
   trade-off, yahan bhi).
 - Follower count / profile page abhi nahi hai — feature ka
   agla qadam hai, concept ka nahi.
+
+
+## Fresh fleet topology (2026-12-18)
+
+Har VM 2 core / 913MB RAM, har kaam ki apni machine: app 172.31.24.99 (`--workers 2`), database 172.31.18.35, **cache 172.31.27.91 (sirf Redis — followers feed ka cache yahin hai)**, monitoring 172.31.25.94, stress 172.31.24.157. Per-server compose files chapter root mein hain, har file ke header mein VM labelled hai.

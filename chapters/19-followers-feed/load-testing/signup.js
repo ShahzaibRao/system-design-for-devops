@@ -3,7 +3,7 @@ import { check, sleep } from 'k6';
 
 // BASE_URL env se aata hai. Recording topology mein k6 alag
 // stress-testing server par chalta hai aur BASE_URL app-server ka
-// private IP hota hai, jaise http://172.31.17.215:8000.
+// private IP hota hai, jaise http://172.31.24.99:8000.
 // Load bhejne wala aur load lene wala aik hi machine par hon to
 // dono aik doosray ki CPU khaate hain aur numbers ganday ho jate hain.
 const BASE_URL = __ENV.BASE_URL || 'http://127.0.0.1:8000';

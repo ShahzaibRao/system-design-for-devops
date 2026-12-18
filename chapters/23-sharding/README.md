@@ -38,10 +38,10 @@ bachaya). Playground khaali machines par hai:
 
 | VM | Private IP | File | Kya chalta hai |
 |---|---|---|---|
-| Grafana wali VM (monitoring-server) | 172.31.29.134 | `sharding/docker-compose.monitoring-server.yml` | shard1 (port 27021) |
-| Stress server (stress-testing) | 172.31.29.235 | `sharding/docker-compose.stress-server.yml` | config (27020) + shard2 (27022) + mongos (27024) |
-| App wali VM (app-server) | 172.31.17.215 | kuch nahi | rs0 secondary+arbiter, app band |
-| Database wali VM (database-server) | 172.31.25.45 | kuch nahi | rs0 secondary |
+| Grafana wali VM (monitoring-server) | 172.31.25.94 | `sharding/docker-compose.monitoring-server.yml` | shard1 (port 27021) |
+| Stress server (stress-testing) | 172.31.24.157 | `sharding/docker-compose.stress-server.yml` | config (27020) + shard2 (27022) + mongos (27024) |
+| App wali VM (app-server) | 172.31.24.99 | kuch nahi | rs0 secondary+arbiter, app band |
+| Database wali VM (database-server) | 172.31.18.35 | kuch nahi | rs0 secondary |
 
 Hadd: config single-member (production 3), har shard
 single mongod (production mein har shard khud replica
@@ -57,27 +57,27 @@ OOM-kill hua aur shard1 thrash hua, is liye shard
 
 1. **Ye Grafana wali VM ka terminal hai**, yahan shard1
    start kar raha hun:
-   `MONGO_BIND=172.31.29.134 docker compose -f sharding/docker-compose.monitoring-server.yml up -d`
+   `MONGO_BIND=172.31.25.94 docker compose -f sharding/docker-compose.monitoring-server.yml up -d`
    phir container ke andar initiate:
-   `docker exec social-lab-shard1 mongosh --quiet "mongodb://127.0.0.1:27017/?directConnection=true" --eval 'printjson(rs.initiate({_id:"shard1rs",members:[{_id:0,host:"172.31.29.134:27021"}]}))'`
+   `docker exec social-lab-shard1 mongosh --quiet "mongodb://127.0.0.1:27017/?directConnection=true" --eval 'printjson(rs.initiate({_id:"shard1rs",members:[{_id:0,host:"172.31.25.94:27021"}]}))'`
 2. **Ye mera stress server hai**, yahan config+shard2
    start kar raha hun:
-   `MONGO_BIND=172.31.29.235 CONFIG_HOST=172.31.29.235:27020 docker compose -f sharding/docker-compose.stress-server.yml up -d config shard2`
+   `MONGO_BIND=172.31.24.157 CONFIG_HOST=172.31.24.157:27020 docker compose -f sharding/docker-compose.stress-server.yml up -d config shard2`
    phir dono initiate (config `configsvr:true` ke saath,
-   host `172.31.29.235:27020`; shard2 host
-   `172.31.29.235:27022`), phir mongos:
-   `MONGO_BIND=172.31.29.235 CONFIG_HOST=172.31.29.235:27020 docker compose -f sharding/docker-compose.stress-server.yml up -d mongos`
+   host `172.31.24.157:27020`; shard2 host
+   `172.31.24.157:27022`), phir mongos:
+   `MONGO_BIND=172.31.24.157 CONFIG_HOST=172.31.24.157:27020 docker compose -f sharding/docker-compose.stress-server.yml up -d mongos`
 3. **Ye mera stress server hai**, yahan mongos se shards
-   jor raha hun: `sh.addShard("shard1rs/172.31.29.134:27021")`
-   aur `sh.addShard("shard2rs/172.31.29.235:27022")`
+   jor raha hun: `sh.addShard("shard1rs/172.31.25.94:27021")`
+   aur `sh.addShard("shard2rs/172.31.24.157:27022")`
    (raw: [results/initiate-output.txt](results/initiate-output.txt))
 4. **Ye mera stress server hai**, yahan shardlab setup
    chala raha hun (chunk size 1MB taake chhote dataset
    par chunks banein, balancer band, hashed + range
-   collections): `mongosh "mongodb://172.31.29.235:27024" sharding/setup-shardlab.js`
+   collections): `mongosh "mongodb://172.31.24.157:27024" sharding/setup-shardlab.js`
    (raw: [results/shardlab-setup-output.txt](results/shardlab-setup-output.txt))
 5. **Ye mera stress server hai**, yahan insert bench
-   chala raha hun: `MONGOS_URI=mongodb://172.31.29.235:27024 python3 sharding/insert-bench.py`
+   chala raha hun: `MONGOS_URI=mongodb://172.31.24.157:27024 python3 sharding/insert-bench.py`
 
 Har qadam se pehle `free -m` dekho. Available 150Mi se
 neeche jaye to ruk jao — yehi kal ki wedge ki wajah thi.
@@ -136,3 +136,8 @@ rs0 healthy. Raw: [results/cleanup-counts-output.txt](results/cleanup-counts-out
   plugin installed nahi aur headless browser maujood
   nahi tha; dashboard ke metrics Prometheus query se
   verify kiye, nakli screenshot nahi banaya.
+
+
+## Fresh fleet topology note (2026-12-18) — imaandari
+
+Fresh fleet: app 172.31.24.99 (`--workers 2`), database 172.31.18.35, replica 172.31.28.7, cache 172.31.27.91, monitoring 172.31.25.94 (sirf Grafana+Prometheus), stress 172.31.24.157, kafka 172.31.20.52. **Sharding wala purana setup shard ko monitoring VM par rakhta tha — ye nayi topology ke khilaf hai. Fresh fleet par sharding re-run pending hai** (shard apni machine par hona chahiye); is chapter ke numbers purani fleet ke hain, labelled. Per-server compose files chapter root mein hain.

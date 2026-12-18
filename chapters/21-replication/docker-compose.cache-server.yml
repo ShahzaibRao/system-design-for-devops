@@ -1,0 +1,15 @@
+# YE FILE CACHE WALI VM (cache-server, private 172.31.27.91) PAR CHALTI HAI.
+# Chapter 21 — sirf Redis yahan hai. App isay redis://172.31.27.91:6379/0 se milti hai.
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: social-lab-redis
+    ports:
+      - "172.31.27.91:6379:6379"
+    volumes:
+      - redis_data:/data
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "256mb", "--maxmemory-policy", "noeviction"]
+    mem_limit: 384m
+    restart: unless-stopped
+volumes:
+  redis_data:

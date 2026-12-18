@@ -26,9 +26,9 @@ Chapter 22 hai. Aur wahi is chapter ka sab se bara sabak hai:
 
 | Member | Machine | Port (private IP par) |
 |---|---|---|
-| PRIMARY | database-server 172.31.25.45 | 27017 |
-| SECONDARY | app-server 172.31.17.215 | 27017 |
-| ARBITER | app-server 172.31.17.215 | 27018 |
+| PRIMARY | database-server 172.31.18.35 | 27017 |
+| SECONDARY | app-server 172.31.24.99 | 27017 |
+| ARBITER | app-server 172.31.24.99 | 27018 |
 
 Hamaray paas 2 machines hain, is liye secondary aur arbiter
 aik hi machine par hain. Database machine gir jaye to
@@ -92,7 +92,7 @@ kar hi pata chalta hai.
 polling ke 22.63s par, yani primary ke unreachable hone ke
 ~11s baad (electionTimeoutMillis default 10s).
 **Lekin app ka feed phir bhi 500, 30.24s** — kyunke app abhi
-bhi purani standalone URI (`mongodb://172.31.25.45:27017`)
+bhi purani standalone URI (`mongodb://172.31.18.35:27017`)
 par hai, usay naye primary ka pata hi nahi. Replica set ne
 apna kaam kiya, app ne nahi. Yehi Chapter 22 ka kaam hai.
 
@@ -158,3 +158,8 @@ rakho.
   sharding hai (Chapter 23).
 - MongoDB par auth nahi hai; private IP bind se internet se
   band hai, lekin production mein auth + TLS lazmi hai.
+
+
+## Fresh fleet topology (2026-12-18)
+
+Har VM 2 core / 913MB RAM: app 172.31.24.99 (`--workers 2`), **database 172.31.18.35 (PRIMARY)**, **replica 172.31.28.7 (SECONDARY + ARBITER — secondary ab app wali VM par nahi, apni machine par hai)**, cache 172.31.27.91, monitoring 172.31.25.94, stress 172.31.24.157. Replica set `rs0` fresh fleet par Chapter 22 mein dobara banaya aur failover test kiya gaya.
