@@ -1,0 +1,14 @@
+--- counters BEFORE app ---
+ens5: 376721146 172328943
+--- counters BEFORE db ---
+ens5: 516430762 150403182
+docker0: 0 0
+br-02e75af7a9d2: 142539581 48658038
+veth7067dc6: 144513917 48659044
+--- counters AFTER app ---
+ens5: 391232438 194235584
+--- counters AFTER db ---
+ens5: 524573209 156927391
+docker0: 0 0
+br-02e75af7a9d2: 148560942 57412092
+veth7067dc6: 151031368 57413098

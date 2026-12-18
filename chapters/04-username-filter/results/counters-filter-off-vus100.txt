@@ -1,0 +1,14 @@
+--- counters BEFORE app (iface rx_bytes tx_bytes) ---
+ens5: 317651943 123358174
+--- counters BEFORE db ---
+ens5: 497973257 108738689
+docker0: 0 0
+br-02e75af7a9d2: 103160656 28772035
+veth7067dc6: 104016700 28773041
+--- counters AFTER app ---
+ens5: 333952437 148308558
+--- counters AFTER db ---
+ens5: 507360777 116104662
+docker0: 0 0
+br-02e75af7a9d2: 109959751 38902044
+veth7067dc6: 111376845 38903050

@@ -1,0 +1,38 @@
+ye mera stress server hai, yahan main k6 ki command run kar raha hun
+BASE_URL=http://172.31.24.99:8000 VUS=100 DURATION=30s k6 run --quiet ~/load-testing/check-username-scale.js
+FILTER_ENABLED=true users=110002 mix=90%free/10%taken app=2core/913MB workers=2
+launched
+     checks.........................: 100.00% 101058 out of 101058
+     data_received..................: 8.7 MB  288 kB/s
+     data_sent......................: 6.7 MB  224 kB/s
+     http_req_duration..............: avg=59.2ms  min=781.39µs med=86.09ms max=199.38ms p(90)=104.15ms p(95)=135.02ms
+     http_req_failed................: 0.00%   0 out of 50529
+     http_reqs......................: 50529   1681.770228/s
+time="2026-12-18T04:35:09Z" level=warning msg="The test has generated metrics with 100565 unique time series, which is higher than the suggested limit of 100000 and could cause high memory usage. Consider not using high-cardinality values like unique IDs as metric tags or, if you need them in the URL, use the name metric tag or URL grouping. See https://grafana.com/docs/k6/latest/using-k6/tags-and-groups/ for details." component=metrics-engine-ingester
+time="2026-12-18T04:35:16Z" level=warning msg="The test has generated metrics with 201203 unique time series, which is higher than the suggested limit of 100000 and could cause high memory usage. Consider not using high-cardinality values like unique IDs as metric tags or, if you need them in the URL, use the name metric tag or URL grouping. See https://grafana.com/docs/k6/latest/using-k6/tags-and-groups/ for details." component=metrics-engine-ingester
+time="2026-12-18T04:35:29Z" level=warning msg="The test has generated metrics with 400238 unique time series, which is higher than the suggested limit of 100000 and could cause high memory usage. Consider not using high-cardinality values like unique IDs as metric tags or, if you need them in the URL, use the name metric tag or URL grouping. See https://grafana.com/docs/k6/latest/using-k6/tags-and-groups/ for details." component=metrics-engine-ingester
+
+     ✓ status is 200
+     ✓ available matches expectation
+
+     checks.........................: 100.00% 101058 out of 101058
+     data_received..................: 8.7 MB  288 kB/s
+     data_sent......................: 6.7 MB  224 kB/s
+     http_req_blocked...............: avg=26.01µs min=1.62µs   med=3.29µs  max=20.88ms  p(90)=4.6µs    p(95)=9.11µs  
+     http_req_connecting............: avg=21.62µs min=0s       med=0s      max=18.76ms  p(90)=0s       p(95)=0s      
+     http_req_duration..............: avg=59.2ms  min=781.39µs med=86.09ms max=199.38ms p(90)=104.15ms p(95)=135.02ms
+       { expected_response:true }...: avg=59.2ms  min=781.39µs med=86.09ms max=199.38ms p(90)=104.15ms p(95)=135.02ms
+     http_req_failed................: 0.00%   0 out of 50529
+     http_req_receiving.............: avg=82µs    min=12.3µs   med=46.67µs max=25.41ms  p(90)=162.98µs p(95)=269.49µs
+     http_req_sending...............: avg=20.09µs min=5.14µs   med=12.19µs max=17.45ms  p(90)=18.01µs  p(95)=24.09µs 
+     http_req_tls_handshaking.......: avg=0s      min=0s       med=0s      max=0s       p(90)=0s       p(95)=0s      
+     http_req_waiting...............: avg=59.1ms  min=729.65µs med=86ms    max=198.89ms p(90)=104.06ms p(95)=134.92ms
+     http_reqs......................: 50529   1681.770228/s
+     iteration_duration.............: avg=59.39ms min=925.51µs med=86.26ms max=206.19ms p(90)=104.38ms p(95)=135.18ms
+     iterations.....................: 50529   1681.770228/s
+     vus............................: 100     min=100              max=100
+     vus_max........................: 100     min=100              max=100
+
+{"filter_enabled":true,"usernames_loaded":110002,"db_queries":3182,"db_queries_saved":27061}
+               total        used        free      shared  buff/cache   available
+Mem:             913         252         189           2         472         500

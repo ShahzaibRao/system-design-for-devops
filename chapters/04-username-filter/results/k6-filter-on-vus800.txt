@@ -1,0 +1,40 @@
+ye mera stress server hai, yahan main k6 ki command run kar raha hun
+BASE_URL=http://172.31.24.99:8000 VUS=800 DURATION=30s k6 run --quiet ~/load-testing/check-username-scale.js
+FILTER_ENABLED=true users=110002 mix=90%free/10%taken app=2core/913MB workers=2
+ip-172-31-24-157
+Fri Dec 18 04:28:25 UTC 2026
+time="2026-12-18T04:28:32Z" level=warning msg="The test has generated metrics with 100376 unique time series, which is higher than the suggested limit of 100000 and could cause high memory usage. Consider not using high-cardinality values like unique IDs as metric tags or, if you need them in the URL, use the name metric tag or URL grouping. See https://grafana.com/docs/k6/latest/using-k6/tags-and-groups/ for details." component=metrics-engine-ingester
+time="2026-12-18T04:28:39Z" level=warning msg="The test has generated metrics with 200159 unique time series, which is higher than the suggested limit of 100000 and could cause high memory usage. Consider not using high-cardinality values like unique IDs as metric tags or, if you need them in the URL, use the name metric tag or URL grouping. See https://grafana.com/docs/k6/latest/using-k6/tags-and-groups/ for details." component=metrics-engine-ingester
+time="2026-12-18T04:28:52Z" level=warning msg="The test has generated metrics with 400850 unique time series, which is higher than the suggested limit of 100000 and could cause high memory usage. Consider not using high-cardinality values like unique IDs as metric tags or, if you need them in the URL, use the name metric tag or URL grouping. See https://grafana.com/docs/k6/latest/using-k6/tags-and-groups/ for details." component=metrics-engine-ingester
+
+     ✓ status is 200
+     ✓ available matches expectation
+
+     checks.........................: 100.00% 97297 out of 97297
+     data_received..................: 8.4 MB  135 kB/s
+     data_sent......................: 6.5 MB  105 kB/s
+     http_req_blocked...............: avg=1.48ms   min=1.56µs  med=3.41µs   max=2.74s    p(90)=5.3µs    p(95)=11.33µs 
+     http_req_connecting............: avg=1.37ms   min=0s      med=0s       max=529.68ms p(90)=0s       p(95)=0s      
+     http_req_duration..............: avg=486.43ms min=49.68ms med=370.52ms max=7.12s    p(90)=706.08ms p(95)=714.61ms
+       { expected_response:true }...: avg=486.43ms min=49.68ms med=370.52ms max=7.12s    p(90)=706.08ms p(95)=714.61ms
+     http_req_failed................: 0.00%   0 out of 48662
+     http_req_receiving.............: avg=539.69µs min=10.16µs med=47.79µs  max=2.74s    p(90)=144.84µs p(95)=251.47µs
+     http_req_sending...............: avg=270.91µs min=5.32µs  med=14.09µs  max=5.93s    p(90)=21.83µs  p(95)=31.45µs 
+     http_req_tls_handshaking.......: avg=0s       min=0s      med=0s       max=0s       p(90)=0s       p(95)=0s      
+     http_req_waiting...............: avg=485.62ms min=36.98ms med=370.27ms max=1.84s    p(90)=705.97ms p(95)=714.44ms
+     http_reqs......................: 48662   786.507752/s
+     iteration_duration.............: avg=663.88ms min=65.65ms med=371.71ms max=31.11s   p(90)=706.31ms p(95)=714.9ms 
+     iterations.....................: 48648   786.281474/s
+     vus............................: 63      min=63             max=800
+     vus_max........................: 800     min=800            max=800
+
+--- app wali VM filter-stats (aik worker ka jawab) ---
+{"filter_enabled":true,"usernames_loaded":110002,"db_queries":11172,"db_queries_saved":93407}
+               total        used        free      shared  buff/cache   available
+Mem:             913         285         140           2         487         466
+ 04:29:32 up 16 min,  0 users,  load average: 1.04, 0.99, 0.47
+--- database wali VM ---
+               total        used        free      shared  buff/cache   available
+Mem:             913         335         102           2         476         419
+ 04:29:34 up 16 min,  0 users,  load average: 0.04, 0.09, 0.08
+social-lab-mongo 0.41% 235.8MiB / 640MiB

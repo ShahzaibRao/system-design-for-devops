@@ -1,0 +1,11 @@
+{"status":"ok","app":"social-lab"}
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     Started server process [2493]
+INFO:     Started server process [2494]
+INFO:     Application startup complete.
+INFO:     Application startup complete.
+Bloom filter loaded: 110002 usernames from MongoDB (FILTER_ENABLED=False)
+uvicorn processes: 1
+               total        used        free      shared  buff/cache   available
+Mem:             913         315         132           2         466         437
+{"filter_enabled":false,"usernames_loaded":110002,"db_queries":0,"db_queries_saved":0}
