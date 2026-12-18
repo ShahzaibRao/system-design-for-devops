@@ -192,3 +192,22 @@ BASE_URL=http://172.31.24.99:8000 VUS=50 DURATION=30s k6 run --quiet load-testin
 
 Raw outputs sirf supporting evidence hain, asal numbers upar wali
 tables mein hain: [`results/`](results/) (jahan maujood ho).
+
+## Fresh fleet results (2026-12-18, dobara perform kiya)
+
+App 172.31.24.99 (--workers 2), MongoDB 172.31.18.35 + replica,
+users 110,002 base, `FILTER_CAPACITY=120000`. Evil page asal
+browser mein chalaya (free-gift page, doosra port, tunnel).
+
+| Step | Nateeja |
+|---|---|
+| Evil text/plain post (before) | 422 — ittefaq, hifazat nahi |
+| Evil body-less like (before) | 422 — body ki shart |
+| Evil logout (before) | 200 3.3ms, /me 401 — CSRF sabit, browser mein bhi logout ho gaya |
+| Login after | 2 cookies: session HttpOnly + csrf non-HttpOnly, dono len 64 |
+| Evil logout (after) | 403 csrf token missing 2.2ms, session zinda, browser feed waisa ka waisa |
+| Post baghair/ghalat/sahi header | 403 missing / 403 invalid / 201 4.2ms |
+| Feed/me/view | exempt, chalte rahe |
+
+![Evil page before](screenshots/browser-evil-before.png)
+![Feed after evil, patch ke baad](screenshots/browser-feed-after-evil-after.png)
