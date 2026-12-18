@@ -53,35 +53,46 @@ ka topic hai.
   thay. Ab sirf mutasra post badalta hai. Mode badalna ab bhi
   full reload hai, wahan views barhna durust hai.
 
-## Naapa hua nateeja (fleet, 2026-12-17)
+## Naapa hua nateeja (fresh fleet, 2026-12-18)
+
+Fresh 7-VM fleet (2026-12-18): app wali VM par sirf app
+(2 workers), database wali VM par MongoDB primary, replica
+wali par copy, cache wali par Redis, monitoring wali par
+Prometheus+Grafana, stress wali par k6, Kafka wali aage ke
+liye. Sab 2-core/913MB, private IP se baat.
+
 
 ```
 baseline: follow 404, following feed 404, follows collection hai hi nahi
 alice follow bob+carol, dobara follow bob -> follows docs: 2 (idempotent)
-followed feed: 3 posts, authors [bob, carol] — dave aur alice ki apni post nahi
-dobara: X-Cache HIT
+followed feed: 3 posts, authors [carol, bob, bob], 8.3ms — dave/alice nahi
+dobara: cache HIT, 3.8ms (cache wali VM par key maujood)
 self-follow 400 | ghost 404 | no-login 401 | no-csrf 403
-unfollow carol -> 2 posts, authors [bob], X-Cache MISS (invalidation)
+unfollow carol -> 2 posts, authors [bob], MISS (invalidation)
+bob nayi post -> alice feed MISS, nayi post sab se upar
 ```
 
-Seed 2,000 posts (total 2,005) ke baad followed-feed explain:
+Seed 20,000 posts (19,980 seed + 20 followed authors ki)
+par followed-feed explain (ep19 index-state, sirf
+`created_at_-1`; asal fleet par ab ep20 compound index hai
+is liye probe collection par naapa gaya):
 
 ```
-followed feed explain | plan: SORT -> COLLSCAN | docs examined: 2005 returned: 20
-posts indexes: ['_id_', 'created_at_-1']
+followed feed explain | plan: SORT -> COLLSCAN | docs examined: 20000 returned: 20 | 21ms
+indexes: ['_id_', 'created_at_-1']
 ```
 
 **Ye jaan boojh kar fix nahi kiya gaya.** `username` par index
 nahi hai, is liye query poori collection chhaanti hai — 20
-posts ke liye 2,005 examine. Ye agle chapter (database
+posts ke liye 20,000 examine (1,000x kaam). Ye agle chapter (database
 indexing) ka naapa hua starting problem hai. Pehle masla
 naapo, phir auzaar lagao.
 
 Per-user cache keys fleet par:
 
 ```
-redis feed keys: ['feed:following:ep19alice:20:first',
-                  'feed:following:ep19dave:20:first']
+redis feed keys (cache wali VM): ['feed:following:ep19fresh_alice:20:first',
+                  'feed:following:ep19fresh_dave:20:first']
 dave posts: 0 (kisi ko follow nahi karta)
 ```
 
@@ -93,12 +104,9 @@ dave posts: 0 (kisi ko follow nahi karta)
 | Extra system | Koi nahi | Background workers / queue |
 | Kab jeetta hai | Chhoti/medium app | 100k followers wali post |
 
-Timings app-server samples, k6 nahi (stress/monitoring band;
-`load-testing/followers-feed.js` tayyar hai). Follow
-button/toggle browser mein recording par dikhen ge; server ka
-saboot upar hai. Cleanup: seed 2000, test posts 5, follows 2,
-test users 4 delete; users 10,002, posts 0, follows 0,
-sessions 0, Redis khaali, app band.
+Follow button/toggle browser mein recording par dikhen ge;
+server ka saboot upar hai. Test users, un ki posts/follows aur
+seed/probe data cleanup mein delete kar diye.
 
 ## Chalana
 
@@ -126,11 +134,11 @@ Frontend badla hai to hard refresh (Ctrl+Shift+R) lazmi.
 - **Parameter hi na do jahan IDOR ghus sakta hai.**
   `/api/v1/following` cookie se chalta hai, id se nahi.
 - **Masla naap kar chhoro, andazay se fix mat karo.**
-  COLLSCAN naapa hai, indexing chapter usi ko khatam kare ga.
+  COLLSCAN naapa hai (20,000 examined), indexing chapter usi ko khatam kare ga.
 
 ## Kamzoriyan baaki
 
-- Followed feed COLLSCAN karti hai (2,005 examined, 20
+- Followed feed COLLSCAN karti hai (20,000 examined, 20
   returned) — `username` par index nahi. Agla chapter.
 - "N new posts" wala button nahi bana, jaan boojh kar: refresh
   par nayi posts dikh jati hain. Auto-insert parhte hue content
