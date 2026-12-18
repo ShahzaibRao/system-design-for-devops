@@ -158,6 +158,45 @@ is liye OFF zyada sust hua (har query network par) aur filter ka
 faida zyada saaf dikha. Numbers machine ke saath badalte hain —
 is liye har number ke saath ye likhna zaroori hai ke naapa kahan gaya.
 
+
+## Re-measure (asal chaar machine topology, 2026-12-18)
+
+Is dafa monitoring aur stress-testing machinein chalu theen, to
+naap asal topology par hua: app app-server par, MongoDB
+database-server par, Prometheus + Grafana monitoring-server par
+(scrape target app ka private IP `172.31.17.215:8000`), aur k6
+stress-testing server se `BASE_URL=http://172.31.17.215:8000`.
+Wahi script, wahi params dono taraf: 10 VU, 30s, sleep 0.1,
+80% khaali naam / 20% liye hue naam. Pehle filter OFF, phir ON.
+
+| k6 username check (stress VM se) | Filter OFF | Filter ON |
+|---|---|---|
+| Iterations | 2849 | 2905 |
+| Rate | 94.68 req/s | 96.51 req/s |
+| Avg latency | 4.6ms | 2.77ms |
+| p90 latency | 7.16ms | 4.41ms |
+| p95 latency | 8.24ms | 5.35ms |
+| Max latency | 40.66ms | 51.55ms |
+| Errors / failed checks | 0% | 0% |
+| DB hits | 2849/2849 (100%) | 553/2905 (19.0%) |
+| Filter ne bachaye | 0 | 2352 (81.0%) |
+| False positives | — | 30/2382 (1.26%) |
+
+Checks dono taraf 100% pass hue. Kahani wahi hai jo app-server
+walay naap mein thi, ab saaf topology par bhi: filter ON par
+average latency kam, aur database par load 100% se 19% reh gaya.
+
+Grafana dashboard load se pehle (asal Grafana, monitoring-server):
+
+![Grafana dashboard k6 load se pehle](images/grafana-before-k6.png)
+
+Grafana dashboard OFF phir ON load ke darmiyan/baad — pehle
+`db_available` upar hai (har khaali naam database tak gaya), phir
+app restart ke baad `filter_no_db` uth'ta hai aur database wali
+lines gir jati hain:
+
+![Grafana dashboard k6 OFF aur ON load ke baad](images/grafana-after-k6-off-on.png)
+
 ## Kamzoriyan baaki
 
 - Metrics sirf username check ke hain. Signup/login ki latency aur

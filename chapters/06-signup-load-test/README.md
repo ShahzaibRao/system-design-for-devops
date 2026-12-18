@@ -203,6 +203,45 @@ saath badalte hain — har number ke saath ye likho ke naapa kahan gaya.
   khilaf istemal ho gi: chand requestein CPU full kar dein gi aur
   asal users qataar mein kharay reh jayen ge. Ye agla chapter hai.
 
+
+## Re-measure (asal chaar machine topology, 2026-12-18)
+
+Is dafa k6 stress-testing server se chala
+(`BASE_URL=http://172.31.17.215:8000`), Prometheus + Grafana
+monitoring-server par thay, app app-server par (bcrypt rounds=12,
+filter ON), MongoDB database-server par. Signup test: 10 VU,
+150 iterations, har username unique.
+
+| k6 test (stress VM se) | Iterations | Rate | Avg | p90 | p95 | Max | Errors |
+|---|---|---|---|---|---|---|---|
+| Signup (rounds=12) | 150 | 6.31 req/s | 1.46s | 1.53s | 1.55s | 1.58s | 0% |
+| Username check, filter ON (Chapter 5 re-measure) | 2905 | 96.51 req/s | 2.77ms | 4.41ms | 5.35ms | 51.55ms | 0% |
+
+Signup checks 300/300 pass. Akela signup 201 mein 0.307s, login
+200 mein 0.294s naapa gaya. Cleanup mein 151 test users delete
+hue, count wapas 10,002. Signup check se takreeban 15 guna kam
+throughput par hai aur average mein 500 guna se zyada sust —
+wajah wahi hai, bcrypt ki jaan boojh kar rakhi gayi susti.
+
+Grafana dashboard signup load se pehle (asal Grafana,
+monitoring-server):
+
+![Grafana dashboard signup k6 se pehle](images/grafana-before-signup-k6.png)
+
+Grafana dashboard signup load ke darmiyan/baad — neeche walay
+panels mein signups per second aur signup p95 (takreeban 1.9s
+rate-window par) saaf dikhai de raha hai:
+
+![Grafana dashboard signup k6 ke baad](images/grafana-after-signup-k6.png)
+
+Signup aur login pages asal chalti hui app se (frontend Chapter 8
+mein aata hai, ye captures 2026-12-18 ko Chapter 9 wali app
+chala kar liye gaye — page wahi hai jo tum deploy kar ke dekho ge):
+
+![Signup page asal app se](images/app-signup.png)
+
+![Login page asal app se](images/app-login.png)
+
 ## Kamzoriyan baaki
 
 - Login/signup par rate limit abhi bhi nahi hai.

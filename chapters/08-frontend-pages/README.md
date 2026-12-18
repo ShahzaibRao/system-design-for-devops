@@ -235,6 +235,17 @@ database-server par chalta raha.
   se pages aayen ge, tab framework ka sawal asal ho ga.
   Pehle masla, phir auzaar.
 
+
+## Asal browser captures (2026-12-18)
+
+Ye screenshots asal chalti hui app ke hain (Chapter 9 wali app
+app-server par, SSH tunnel se headless browser capture) — page
+bilkul waisay dikhte hain jaisay deploy karne par tumhein dikhen ge.
+
+![Signup page asal app se](images/app-signup.png)
+
+![Login page asal app se](images/app-login.png)
+
 ## Kamzoriyan baaki
 
 - **Session nahi hai.** Login success sirf screen par message
