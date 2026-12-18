@@ -184,3 +184,25 @@ BASE_URL=http://172.31.24.99:8000 VUS=50 DURATION=30s k6 run --quiet load-testin
 
 Raw outputs sirf supporting evidence hain, asal numbers upar wali
 tables mein hain: [`results/`](results/) (jahan maujood ho).
+
+## Fresh fleet results (2026-12-18, dobara perform kiya)
+
+App 172.31.24.99 (--workers 2), MongoDB 172.31.18.35 + replica,
+users 110,002 base, `FILTER_CAPACITY=120000`. Shared fleet DB
+mein baad walay chapters ka `token_hash` unique index pehle se
+tha, is liye sessions alag collection mein naapi gayin taake
+doosray chapters ki sessions na tootein (logic wahi).
+
+| Flow | Jawab | Waqt |
+|---|---|---|
+| Signup / login (token len 64) | 201 / 200 | 297.3ms / 294.5ms |
+| /me sahi / ghalat / baghair token | 200 / 401 / 401 generic | 2.8ms / 2.3ms / 1.3ms |
+| Post baghair token | 401 | 2.1ms |
+| Post body mein `hacker`, token Alice ka | 201, naam Alice | 4.1ms |
+| Expired session /me | 401, row delete | 5.9ms |
+| App restart ke baad /me | 200 session zinda | 4.9ms |
+| Logout, phir wahi token / doosri session | 200, 401 / 200 zinda | 3.4ms / 2.1ms |
+
+Browser login → feed redirect, "Logged in as" screen par:
+
+![Feed logged in](screenshots/browser-feed-loggedin.png)
