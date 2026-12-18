@@ -1,0 +1,32 @@
+ye mera stress server hai, yahan main k6 ki command run kar raha hun
+BASE_URL=http://172.31.24.99:8000 VUS=25 DURATION=30s RUN_ID=r10a k6 run --quiet ~/load-testing/signup.js
+BCRYPT_ROUNDS=10 app=2core/913MB workers=2
+launched
+     checks.........................: 100.00% 1528 out of 1528
+     data_received..................: 181 kB  5.9 kB/s
+     data_sent......................: 188 kB  6.2 kB/s
+     http_req_duration..............: avg=991.11ms min=468.8ms  med=998.68ms max=1.07s  p(90)=1.03s    p(95)=1.04s   
+     http_req_failed................: 0.00%   0 out of 764
+     http_reqs......................: 764     25.08142/s
+
+     ✓ status is 201
+     ✓ username matches
+
+     checks.........................: 100.00% 1528 out of 1528
+     data_received..................: 181 kB  5.9 kB/s
+     data_sent......................: 188 kB  6.2 kB/s
+     http_req_blocked...............: avg=133.92µs min=2.47µs   med=4.73µs   max=6.67ms p(90)=6.86µs   p(95)=13.56µs 
+     http_req_connecting............: avg=114.7µs  min=0s       med=0s       max=6.43ms p(90)=0s       p(95)=0s      
+     http_req_duration..............: avg=991.11ms min=468.8ms  med=998.68ms max=1.07s  p(90)=1.03s    p(95)=1.04s   
+       { expected_response:true }...: avg=991.11ms min=468.8ms  med=998.68ms max=1.07s  p(90)=1.03s    p(95)=1.04s   
+     http_req_failed................: 0.00%   0 out of 764
+     http_req_receiving.............: avg=110.38µs min=22.35µs  med=84.74µs  max=9.28ms p(90)=128.74µs p(95)=247.72µs
+     http_req_sending...............: avg=45.56µs  min=8.29µs   med=26.32µs  max=1.91ms p(90)=34.51µs  p(95)=44.94µs 
+     http_req_tls_handshaking.......: avg=0s       min=0s       med=0s       max=0s     p(90)=0s       p(95)=0s      
+     http_req_waiting...............: avg=990.96ms min=468.69ms med=998.55ms max=1.07s  p(90)=1.03s    p(95)=1.04s   
+     http_reqs......................: 764     25.08142/s
+     iteration_duration.............: avg=991.51ms min=469.03ms med=998.92ms max=1.07s  p(90)=1.03s    p(95)=1.04s   
+     iterations.....................: 764     25.08142/s
+     vus............................: 25      min=25           max=25
+     vus_max........................: 25      min=25           max=25
+

@@ -68,7 +68,7 @@ docker run --rm --network host \
 **Topology ki imaandari:** test mein k6 app-server par hi chala
 (stress-testing server band tha). Recording mein k6 alag
 stress-testing server par chalega aur `BASE_URL` app-server ka
-private IP ho ga, jaise `http://172.31.17.215:8000`. Load bhejne
+private IP ho ga, jaise `http://172.31.24.99:8000`. Load bhejne
 wala aur load lene wala aik hi chhoti machine par hon to dono aik
 doosray ki CPU khaate hain. Neeche walay numbers is liye
 "app-server par naapay gaye" hain — alag machine se numbers dobara
@@ -81,7 +81,7 @@ unhein delete karo:
 
 ```bash
 .venv/bin/python -c "from pymongo import MongoClient; \
-c=MongoClient('mongodb://localhost:27017').social_lab.users; \
+c=MongoClient('mongodb://172.31.18.35:27017').social_lab.users; \
 print(c.delete_many({'username': {'\$regex': '^loadtest6_'}}).deleted_count)"
 ```
 
@@ -91,7 +91,7 @@ print(c.delete_many({'username': {'\$regex': '^loadtest6_'}}).deleted_count)"
 cd chapters/06-signup-load-test
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-FILTER_ENABLED=true BCRYPT_ROUNDS=12 MONGO_URI=mongodb://localhost:27017 \
+FILTER_ENABLED=true BCRYPT_ROUNDS=12 MONGO_URI=mongodb://172.31.18.35:27017 \
   .venv/bin/uvicorn main:app --host 0.0.0.0 --port 8000
 # startup par: Bloom filter loaded: ... usernames / bcrypt rounds: 12
 
@@ -203,45 +203,6 @@ saath badalte hain — har number ke saath ye likho ke naapa kahan gaya.
   khilaf istemal ho gi: chand requestein CPU full kar dein gi aur
   asal users qataar mein kharay reh jayen ge. Ye agla chapter hai.
 
-
-## Re-measure (asal chaar machine topology, 2026-12-18)
-
-Is dafa k6 stress-testing server se chala
-(`BASE_URL=http://172.31.17.215:8000`), Prometheus + Grafana
-monitoring-server par thay, app app-server par (bcrypt rounds=12,
-filter ON), MongoDB database-server par. Signup test: 10 VU,
-150 iterations, har username unique.
-
-| k6 test (stress VM se) | Iterations | Rate | Avg | p90 | p95 | Max | Errors |
-|---|---|---|---|---|---|---|---|
-| Signup (rounds=12) | 150 | 6.31 req/s | 1.46s | 1.53s | 1.55s | 1.58s | 0% |
-| Username check, filter ON (Chapter 5 re-measure) | 2905 | 96.51 req/s | 2.77ms | 4.41ms | 5.35ms | 51.55ms | 0% |
-
-Signup checks 300/300 pass. Akela signup 201 mein 0.307s, login
-200 mein 0.294s naapa gaya. Cleanup mein 151 test users delete
-hue, count wapas 10,002. Signup check se takreeban 15 guna kam
-throughput par hai aur average mein 500 guna se zyada sust —
-wajah wahi hai, bcrypt ki jaan boojh kar rakhi gayi susti.
-
-Grafana dashboard signup load se pehle (asal Grafana,
-monitoring-server):
-
-![Grafana dashboard signup k6 se pehle](images/grafana-before-signup-k6.png)
-
-Grafana dashboard signup load ke darmiyan/baad — neeche walay
-panels mein signups per second aur signup p95 (takreeban 1.9s
-rate-window par) saaf dikhai de raha hai:
-
-![Grafana dashboard signup k6 ke baad](images/grafana-after-signup-k6.png)
-
-Signup aur login pages asal chalti hui app se (frontend Chapter 8
-mein aata hai, ye captures 2026-12-18 ko Chapter 9 wali app
-chala kar liye gaye — page wahi hai jo tum deploy kar ke dekho ge):
-
-![Signup page asal app se](images/app-signup.png)
-
-![Login page asal app se](images/app-login.png)
-
 ## Kamzoriyan baaki
 
 - Login/signup par rate limit abhi bhi nahi hai.
@@ -250,3 +211,77 @@ chala kar liye gaye — page wahi hai jo tum deploy kar ke dekho ge):
   Bloom filter alag ho ga — signup aik par, check doosri par,
   jawab purana ho sakta hai. Ye aage ka masla hai.
 - Load test ke users ko haath se saaf karna parta hai.
+
+
+## Scale measurement — asal headline (fresh fleet, 2026-12-18)
+
+Har VM **2 core / 913MB RAM**: app 172.31.24.99 (sirf app,
+`--workers 2`), database 172.31.18.35 (sirf MongoDB, 110,002 users),
+monitoring 172.31.25.94 (Prometheus+Grafana), stress 172.31.24.157
+(sirf k6). Har run 30 second, unique usernames.
+
+### Capacity: signup ki hadd CPU hai
+
+| Bcrypt rounds | Users (VU) | Signups/s | Avg | p90 | p95 | Errors |
+|---|---|---|---|---|---|---|
+| 12 | 10 | 6.46 | 1.54s | 1.56s | 1.59s | 0% |
+| 12 | 25 | 6.44 | 3.84s | 4.01s | 4.03s | 0% |
+| 12 | 50 | 6.39 | 7.69s | 8.08s | 8.20s | 0% |
+| 10 | 25 | **25.08** | 0.99s | 1.03s | 1.04s | 0% |
+| 14 | 25 | **1.62** | 14.10s | 15.89s | 16.15s | 0% |
+
+Wahi machine username check par 1,846 req/s deti thi (Chapter 5),
+signup par sirf **6.4/s** — takreeban 290 guna kam, kyunke har
+signup bcrypt hash ka CPU kharcha hai. Users barhane se rate nahi
+barhta, sirf qataar barhti hai: 10→50 VU par avg 1.54s→7.69s.
+Har +2 rounds = 4 guna sust (25.1 → 6.4 → 1.6/s), dono taraf:
+user ke liye bhi, hamlaawar ke guess ke liye bhi.
+
+### Data / bandwidth
+
+Signup payload chhota hai, masla data nahi CPU hai — numbers yehi
+kehte hain: rounds12 25VU k6 received 47 kB / sent 49 kB (200
+signups); rounds10 received 181 kB / sent 188 kB (764 signups).
+Data signup count ke saath barha, bandwidth kabhi hadd nahi bani.
+
+### Cost framing
+
+Client kahe "signup slow hai, rounds kam kar do ya bari machine lo".
+Numbers se jawab: rounds kam karna hifazat bechna hai (guess 4 guna
+sasta). Asal capacity hisaab hai cores ÷ hash waqt = is machine par
+6-7 signup/s. Is se zyada chahiye to CPU barhao, cost mat ghatao.
+
+### Grafana asal screenshots
+
+![Grafana before signup load](images/grafana-before-signup.png)
+
+![Grafana after signup load](images/grafana-after-signup.png)
+
+### Commands, tartib se, har VM labelled
+
+**Ye main app wali VM ke terminal par run kar raha hun** (172.31.24.99):
+
+```bash
+FILTER_ENABLED=true FILTER_CAPACITY=120000 BCRYPT_ROUNDS=12 MONGO_URI=mongodb://172.31.18.35:27017 .venv/bin/uvicorn main:app --host 0.0.0.0 --port 8000 --workers 2
+```
+
+**Ye mera stress server hai, yahan main k6 ki command run kar raha hun** (172.31.24.157):
+
+```bash
+BASE_URL=http://172.31.24.99:8000 VUS=25 DURATION=30s RUN_ID=run1 k6 run --quiet load-testing/signup.js
+```
+
+**Ye Grafana wali VM ka terminal hai** (172.31.25.94), yahan dashboard ke metrics aa rahe hain:
+
+```bash
+GRAFANA_ADMIN_PASSWORD=apna-password docker compose -f docker-compose.monitoring-server.yml up -d
+```
+
+**Database wali VM ka terminal** (172.31.18.35):
+
+```bash
+docker compose -f docker-compose.database-server.yml up -d
+```
+
+Cleanup: 1,423 test users delete, count wapas 110,002.
+Raw supporting evidence: [`results/`](results/).
