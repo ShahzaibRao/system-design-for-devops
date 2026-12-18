@@ -1,15 +1,8 @@
-# YE FILE STRESS SERVER (stress-testing, private 172.31.24.157) PAR CHALTI HAI.
-# Chapter 23 — LIGHT sharding playground, stress-testing
-# wala hissa: config + shard2 + mongos router. Stress
-# machine warna khaali hai (k6 is chapter mein nahi chalta:
-# sharding ka naap distribution hai, HTTP nahi), is liye
-# teen halke containers yahan, shard1 monitoring par.
-# Cache 0.25GB (Mongo minimum) har aik, mem limits sakht, aik aik karke
-# start karo aur free -m dekhte raho — kal ki wedge
-# dobara nahi honi chahiye.
-#   MONGO_BIND=<stress-private-ip> \
-#   CONFIG_HOST=<stress-private-ip>:27020 docker compose \
-#     -f sharding/docker-compose.stress-server.yml up -d
+# YE MERA STRESS SERVER hai (stress-testing, private 172.31.24.157)
+# Chapter 23 fresh fleet: config server + mongos router yahan hain.
+# Shards apni apni VM par hain (shard1 cache wali, shard2 Grafana wali).
+#   MONGO_BIND=172.31.24.157 CONFIG_HOST=172.31.24.157:27020 docker compose -f sharding/docker-compose.stress-server.yml up -d config
+#   MONGO_BIND=172.31.24.157 CONFIG_HOST=172.31.24.157:27020 docker compose -f sharding/docker-compose.stress-server.yml up -d mongos
 services:
   config:
     image: mongo:7
@@ -18,20 +11,8 @@ services:
       - "${MONGO_BIND:-127.0.0.1}:27020:27017"
     volumes:
       - config_data:/data/db
-    # --configsvr ke saath default port/dbpath badal jata
-    # hai, is liye --port/--dbpath saaf likhe hain.
     command: ["--configsvr", "--port", "27017", "--dbpath", "/data/db", "--replSet", "configrs", "--wiredTigerCacheSizeGB", "0.25", "--bind_ip_all"]
     mem_limit: 320m
-    restart: "no"
-  shard2:
-    image: mongo:7
-    container_name: social-lab-shard2
-    ports:
-      - "${MONGO_BIND:-127.0.0.1}:27022:27017"
-    volumes:
-      - shard2_data:/data/db
-    command: ["--shardsvr", "--port", "27017", "--dbpath", "/data/db", "--replSet", "shard2rs", "--wiredTigerCacheSizeGB", "0.25", "--bind_ip_all"]
-    mem_limit: 384m
     restart: "no"
   mongos:
     image: mongo:7
@@ -39,10 +20,8 @@ services:
     ports:
       - "${MONGO_BIND:-127.0.0.1}:27024:27017"
     command: ["mongos", "--configdb", "configrs/${CONFIG_HOST:-127.0.0.1:27020}", "--bind_ip_all", "--port", "27017"]
-    mem_limit: 320m
+    mem_limit: 256m
     restart: "no"
 volumes:
   config_data:
-    name: social-lab-config-light-data
-  shard2_data:
-    name: social-lab-shard2-light-data
+    name: social-lab-config-fresh-data

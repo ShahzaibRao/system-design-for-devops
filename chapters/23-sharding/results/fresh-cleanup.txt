@@ -1,0 +1,53 @@
+ Container social-lab-config  Stopping
+ Container social-lab-mongos  Stopping
+ Container social-lab-config  Stopped
+ Container social-lab-config  Removing
+ Container social-lab-config  Removed
+ Container social-lab-mongos  Stopped
+ Container social-lab-mongos  Removing
+ Container social-lab-mongos  Removed
+ Volume social-lab-config-fresh-data  Removing
+ Network tmp_default  Removing
+ Volume social-lab-config-fresh-data  Removed
+ Network tmp_default  Removed
+               total        used        free      shared  buff/cache   available
+Mem:             913         215         335           2         362         546
+ Container social-lab-shard1  Stopping
+ Container social-lab-shard1  Stopped
+ Container social-lab-shard1  Removing
+ Container social-lab-shard1  Removed
+ Volume social-lab-shard1-fresh-data  Removing
+ Network tmp_default  Removing
+ Volume social-lab-shard1-fresh-data  Removed
+ Network tmp_default  Removed
+social-lab-redis Up 2 hours
+               total        used        free      shared  buff/cache   available
+Mem:             913         243         382           2         287         520
+ Container social-lab-shard2  Stopping
+ Container social-lab-shard2  Stopped
+ Container social-lab-shard2  Removing
+ Container social-lab-shard2  Removed
+ Volume social-lab-shard2-fresh-data  Removing
+ Network tmp_default  Removing
+ Volume social-lab-shard2-fresh-data  Removed
+ Network tmp_default  Removed
+social-lab-grafana Up 2 hours
+social-lab-prometheus Up 2 hours
+               total        used        free      shared  buff/cache   available
+Mem:             913         295         252           2         366         469
+172.31.18.35:27017 PRIMARY 1
+172.31.28.7:27017 SECONDARY 1
+172.31.28.7:27018 ARBITER 1
+users 110006 posts 0
+social-lab-mongo Up 7 minutes
+app_feed 200 0.004694s
+ubuntu     12532  0.0  2.6  31856 24412 ?        Ss   05:36   0:02 /home/ubuntu/venv/bin/python3 /home/ubuntu/venv/bin/uvicorn main:app --host 0.0.0.0 --port 8000 --workers 2
+               total        used        free      shared  buff/cache   available
+Mem:             913         313         442           2         158         445
+social-lab-mongo-arbiter Up About an hour
+social-lab-mongo-secondary Up 10 minutes
+               total        used        free      shared  buff/cache   available
+Mem:             913         483         107           2         323         281
+social-lab-kafka Up 2 hours
+               total        used        free      shared  buff/cache   available
+Mem:             913         563          63           2         286         201

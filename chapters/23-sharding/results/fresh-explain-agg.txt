@@ -1,0 +1,14 @@
+posts_hashed {'username': 'user12345'} docsExamined_per_shard [1, 1, 1] sum 3
+posts_range {'username': 'user12345'} docsExamined_per_shard [30000, 30000, 30000] sum 90000
+posts_hashed {'created_at': {'$gte': datetime.datetime(2020, 1, 1, 0, 0)}} docsExamined_per_shard [100000, 100000, 50085, 49915] sum 300000
+posts_unsharded agg_scan_docs 100000 seconds 0.181
+posts_hashed agg_scan_docs 100000 seconds 0.128
+posts_hashed ['username'] per_shard_docsExamined {} sum 0
+posts_range ['username'] per_shard_docsExamined {} sum 0
+posts_hashed ['created_at'] per_shard_docsExamined {} sum 0
+range_username stage SINGLE_SHARD docsExamined 30000 shards shard1rs:30000
+hashed_created_at stage SHARD_MERGE docsExamined 10 shards shard1rs:5,shard2rs:5
+hashed_username stage SINGLE_SHARD docsExamined 1 shards shard2rs:1
+posts_unsharded count 100000 sizeMB 74.1 avgObjSize 776 storageMB 5.4
+posts_range count 43655 sizeMB 32.3 avgObjSize 776 storageMB 2.4
+posts_hashed count 100000 sizeMB 74.1 avgObjSize 776 storageMB 5.4

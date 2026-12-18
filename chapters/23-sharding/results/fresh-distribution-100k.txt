@@ -1,0 +1,24 @@
+posts_unsharded docs 100000 grow_seconds 0.9 docs_per_sec 78129
+posts_hashed docs 100000 grow_seconds 0.91 docs_per_sec 76515
+posts_unsharded shard1(cache) 100000
+posts_unsharded shard2(grafana) 0
+posts_unsharded total 100000 split_pct [100.0, 0.0]
+posts_range shard1(cache) 30000
+posts_range shard2(grafana) 0
+posts_range total 30000 split_pct [100.0, 0.0]
+posts_hashed shard1(cache) 49915
+posts_hashed shard2(grafana) 50085
+posts_hashed total 100000 split_pct [49.9, 50.1]
+               total        used        free      shared  buff/cache   available
+Mem:             913         404         144           2         365         356
+=== 13.60.73.235
+               total        used        free      shared  buff/cache   available
+Mem:             913         601          77           2         234         163
+social-lab-shard1 356.7MiB / 384MiB
+social-lab-redis 4.859MiB / 384MiB
+=== 13.53.126.164
+               total        used        free      shared  buff/cache   available
+Mem:             913         516          74           2         323         243
+social-lab-shard2 197.2MiB / 384MiB
+social-lab-grafana 52.57MiB / 384MiB
+social-lab-prometheus 23.3MiB / 256MiB

@@ -1,0 +1,16 @@
+posts_unsharded docs=30000 seconds=0.56 docs_per_sec=53253
+posts_range docs=30000 seconds=0.44 docs_per_sec=67825
+posts_hashed docs=30000 seconds=0.43 docs_per_sec=69936
+               total        used        free      shared  buff/cache   available
+Mem:             913         403          92           2         417         356
+=== 13.60.73.235
+               total        used        free      shared  buff/cache   available
+Mem:             913         497          92           2         324         266
+social-lab-shard1 291.7MiB / 384MiB 0.56%
+social-lab-redis 4.859MiB / 384MiB 0.50%
+=== 13.53.126.164
+               total        used        free      shared  buff/cache   available
+Mem:             913         467          77           2         369         292
+social-lab-shard2 209.6MiB / 384MiB 0.59%
+social-lab-grafana 88.68MiB / 384MiB 0.13%
+social-lab-prometheus 32.91MiB / 256MiB 0.00%

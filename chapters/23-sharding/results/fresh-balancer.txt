@@ -1,0 +1,61 @@
+{
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1797574969, i: 3 }),
+    signature: {
+      hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+      keyId: Long('0')
+    }
+  },
+  operationTime: Timestamp({ t: 1797574969, i: 3 })
+}
+--- t+15s
+posts_range shard1(cache) 30000
+posts_range shard2(grafana) 13655
+posts_range total 43655 split_pct [68.7, 31.3]
+posts_hashed total 100000 split_pct [49.9, 50.1]
+Mem:             913         587          97           2         229         177
+--- t+30s
+posts_range shard1(cache) 30000
+posts_range shard2(grafana) 13655
+posts_range total 43655 split_pct [68.7, 31.3]
+posts_hashed total 100000 split_pct [49.9, 50.1]
+Mem:             913         566         111           2         235         197
+--- t+45s
+posts_range shard1(cache) 30000
+posts_range shard2(grafana) 13655
+posts_range total 43655 split_pct [68.7, 31.3]
+posts_hashed total 100000 split_pct [49.9, 50.1]
+Mem:             913         552         125           2         235         212
+--- t+60s
+posts_range shard1(cache) 30000
+posts_range shard2(grafana) 13655
+posts_range total 43655 split_pct [68.7, 31.3]
+posts_hashed total 100000 split_pct [49.9, 50.1]
+Mem:             913         540         137           2         236         223
+{
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1797575053, i: 3 }),
+    signature: {
+      hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+      keyId: Long('0')
+    }
+  },
+  operationTime: Timestamp({ t: 1797575053, i: 3 })
+}
+balancerRunning {
+  mode: 'off',
+  inBalancerRound: false,
+  numBalancerRounds: Long('33'),
+  term: Long('1'),
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1797575053, i: 3 }),
+    signature: {
+      hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+      keyId: Long('0')
+    }
+  },
+  operationTime: Timestamp({ t: 1797575053, i: 3 })
+}

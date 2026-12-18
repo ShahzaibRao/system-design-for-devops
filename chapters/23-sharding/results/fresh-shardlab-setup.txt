@@ -1,0 +1,335 @@
+ shard1 Pulling 
+ 97cc3d80e1d9 Pulling fs layer 
+ c9d5474fbbdf Pulling fs layer 
+ 39d8f7ad1352 Pulling fs layer 
+ f6d1076b5255 Pulling fs layer 
+ 122555ce1fea Pulling fs layer 
+ f4633325befe Pulling fs layer 
+ d073189f08dc Pulling fs layer 
+ d738b2b81e3f Pulling fs layer 
+ d738b2b81e3f Downloading [>                                                  ]   2.22MB/269.2MB
+ d738b2b81e3f Downloading [==>                                                ]  11.53MB/269.2MB
+ 97cc3d80e1d9 Download complete 
+ 39d8f7ad1352 Download complete 
+ f6d1076b5255 Download complete 
+ 122555ce1fea Download complete 
+ f4633325befe Download complete 
+ d073189f08dc Download complete 
+ d738b2b81e3f Downloading [===>                                               ]  16.78MB/269.2MB
+ c9d5474fbbdf Downloading [=======>                                           ]  4.194MB/29.88MB
+ d738b2b81e3f Downloading [====>                                              ]  24.12MB/269.2MB
+ c9d5474fbbdf Downloading [=================>                                 ]  10.49MB/29.88MB
+ c9d5474fbbdf Downloading [=============================>                     ]  17.83MB/29.88MB
+ d738b2b81e3f Downloading [=====>                                             ]  29.36MB/269.2MB
+ d738b2b81e3f Downloading [======>                                            ]   34.6MB/269.2MB
+ 7474b8cfa92f Download complete 
+ c9d5474fbbdf Downloading [======================================>            ]  23.07MB/29.88MB
+ 8a5515a893ff Downloading [=============================>                     ]  2.097MB/3.509MB
+ c9d5474fbbdf Downloading [===============================================>   ]  28.31MB/29.88MB
+ 8a5515a893ff Download complete 
+ d738b2b81e3f Downloading [=======>                                           ]   38.8MB/269.2MB
+ d738b2b81e3f Downloading [========>                                          ]  47.19MB/269.2MB
+ c9d5474fbbdf Download complete 
+ c9d5474fbbdf Extracting 1 s
+ d738b2b81e3f Downloading [=========>                                         ]  53.48MB/269.2MB
+ c9d5474fbbdf Extracting 1 s
+ d738b2b81e3f Downloading [===========>                                       ]  59.77MB/269.2MB
+ c9d5474fbbdf Extracting 1 s
+ d738b2b81e3f Downloading [============>                                      ]  67.11MB/269.2MB
+ c9d5474fbbdf Extracting 1 s
+ d738b2b81e3f Downloading [=============>                                     ]  73.87MB/269.2MB
+ c9d5474fbbdf Extracting 1 s
+ d738b2b81e3f Downloading [==============>                                    ]  80.74MB/269.2MB
+ c9d5474fbbdf Extracting 1 s
+ d738b2b81e3f Downloading [================>                                  ]  88.08MB/269.2MB
+ c9d5474fbbdf Extracting 1 s
+ d738b2b81e3f Downloading [=================>                                 ]  95.42MB/269.2MB
+ c9d5474fbbdf Extracting 1 s
+ d738b2b81e3f Downloading [==================>                                ]  101.7MB/269.2MB
+ c9d5474fbbdf Extracting 1 s
+ d738b2b81e3f Downloading [====================>                              ]  109.1MB/269.2MB
+ c9d5474fbbdf Extracting 1 s
+ d738b2b81e3f Downloading [=====================>                             ]  116.4MB/269.2MB
+ c9d5474fbbdf Extracting 2 s
+ d738b2b81e3f Downloading [=======================>                           ]  124.8MB/269.2MB
+ c9d5474fbbdf Extracting 2 s
+ d738b2b81e3f Downloading [========================>                          ]  132.1MB/269.2MB
+ c9d5474fbbdf Extracting 2 s
+ d738b2b81e3f Downloading [=========================>                         ]  139.5MB/269.2MB
+ c9d5474fbbdf Extracting 2 s
+ d738b2b81e3f Downloading [===========================>                       ]  145.8MB/269.2MB
+ c9d5474fbbdf Extracting 2 s
+ d738b2b81e3f Downloading [============================>                      ]  153.1MB/269.2MB
+ c9d5474fbbdf Extracting 2 s
+ d738b2b81e3f Downloading [=============================>                     ]  160.4MB/269.2MB
+ c9d5474fbbdf Extracting 2 s
+ d738b2b81e3f Downloading [==============================>                    ]  166.7MB/269.2MB
+ c9d5474fbbdf Extracting 2 s
+ d738b2b81e3f Downloading [================================>                  ]  174.1MB/269.2MB
+ c9d5474fbbdf Extracting 2 s
+ d738b2b81e3f Downloading [=================================>                 ]  180.4MB/269.2MB
+ c9d5474fbbdf Extracting 2 s
+ d738b2b81e3f Downloading [==================================>                ]  187.7MB/269.2MB
+ c9d5474fbbdf Extracting 3 s
+ d738b2b81e3f Downloading [====================================>              ]  193.8MB/269.2MB
+ c9d5474fbbdf Pull complete 
+ d738b2b81e3f Downloading [=====================================>             ]  202.2MB/269.2MB
+ 39d8f7ad1352 Pull complete 
+ f6d1076b5255 Extracting 1 s
+ d738b2b81e3f Downloading [======================================>            ]  208.7MB/269.2MB
+ f6d1076b5255 Extracting 1 s
+ d738b2b81e3f Downloading [========================================>          ]  217.1MB/269.2MB
+ f6d1076b5255 Pull complete 
+ 122555ce1fea Extracting 1 s
+ d738b2b81e3f Downloading [==========================================>        ]  226.5MB/269.2MB
+ 122555ce1fea Pull complete 
+ f4633325befe Pull complete 
+ d073189f08dc Pull complete 
+ d738b2b81e3f Downloading [============================================>      ]    238MB/269.2MB
+ d738b2b81e3f Downloading [==============================================>    ]  249.6MB/269.2MB
+ d738b2b81e3f Downloading [================================================>  ]  261.1MB/269.2MB
+ d738b2b81e3f Download complete 
+ d738b2b81e3f Extracting 1 s
+ d738b2b81e3f Extracting 1 s
+ d738b2b81e3f Extracting 1 s
+ d738b2b81e3f Extracting 1 s
+ d738b2b81e3f Extracting 1 s
+ d738b2b81e3f Extracting 1 s
+ d738b2b81e3f Extracting 1 s
+ d738b2b81e3f Extracting 1 s
+ d738b2b81e3f Extracting 1 s
+ d738b2b81e3f Extracting 1 s
+ d738b2b81e3f Extracting 2 s
+ d738b2b81e3f Extracting 2 s
+ d738b2b81e3f Extracting 2 s
+ d738b2b81e3f Extracting 2 s
+ d738b2b81e3f Extracting 2 s
+ d738b2b81e3f Extracting 2 s
+ d738b2b81e3f Extracting 2 s
+ d738b2b81e3f Extracting 2 s
+ d738b2b81e3f Extracting 2 s
+ d738b2b81e3f Extracting 2 s
+ d738b2b81e3f Extracting 3 s
+ d738b2b81e3f Extracting 3 s
+ d738b2b81e3f Extracting 3 s
+ d738b2b81e3f Extracting 3 s
+ d738b2b81e3f Extracting 3 s
+ d738b2b81e3f Extracting 3 s
+ d738b2b81e3f Extracting 3 s
+ d738b2b81e3f Extracting 3 s
+ d738b2b81e3f Extracting 3 s
+ d738b2b81e3f Extracting 3 s
+ d738b2b81e3f Extracting 3 s
+ d738b2b81e3f Extracting 4 s
+ d738b2b81e3f Extracting 4 s
+ d738b2b81e3f Extracting 4 s
+ d738b2b81e3f Extracting 4 s
+ d738b2b81e3f Extracting 4 s
+ d738b2b81e3f Extracting 4 s
+ d738b2b81e3f Extracting 4 s
+ d738b2b81e3f Extracting 4 s
+ d738b2b81e3f Extracting 4 s
+ d738b2b81e3f Extracting 5 s
+ d738b2b81e3f Extracting 5 s
+ d738b2b81e3f Extracting 5 s
+ d738b2b81e3f Extracting 5 s
+ d738b2b81e3f Extracting 5 s
+ d738b2b81e3f Extracting 5 s
+ d738b2b81e3f Extracting 5 s
+ d738b2b81e3f Extracting 5 s
+ d738b2b81e3f Extracting 5 s
+ d738b2b81e3f Extracting 5 s
+ d738b2b81e3f Extracting 5 s
+ d738b2b81e3f Extracting 6 s
+ d738b2b81e3f Extracting 6 s
+ d738b2b81e3f Extracting 6 s
+ d738b2b81e3f Extracting 6 s
+ d738b2b81e3f Extracting 6 s
+ d738b2b81e3f Extracting 6 s
+ d738b2b81e3f Extracting 6 s
+ d738b2b81e3f Extracting 6 s
+ d738b2b81e3f Extracting 6 s
+ d738b2b81e3f Extracting 7 s
+ d738b2b81e3f Extracting 7 s
+ d738b2b81e3f Extracting 7 s
+ d738b2b81e3f Extracting 7 s
+ d738b2b81e3f Extracting 7 s
+ d738b2b81e3f Extracting 7 s
+ d738b2b81e3f Extracting 7 s
+ d738b2b81e3f Extracting 7 s
+ d738b2b81e3f Extracting 7 s
+ d738b2b81e3f Extracting 7 s
+ d738b2b81e3f Extracting 7 s
+ d738b2b81e3f Extracting 8 s
+ 97cc3d80e1d9 Pull complete 
+ d738b2b81e3f Pull complete 
+ shard1 Pulled 
+ Network tmp_default  Creating
+ Network tmp_default  Created
+ Volume social-lab-shard1-fresh-data  Creating
+ Volume social-lab-shard1-fresh-data  Created
+ Container social-lab-shard1  Creating
+ Container social-lab-shard1  Created
+ Container social-lab-shard1  Starting
+ Container social-lab-shard1  Started
+social-lab-shard1 Up 5 seconds
+social-lab-redis Up 2 hours
+               total        used        free      shared  buff/cache   available
+Mem:             913         393          63           2         456         360
+{
+  ok: 1
+}
+true
+               total        used        free      shared  buff/cache   available
+Mem:             913         417         225           2         270         346
+ d738b2b81e3f Extracting 7 s
+ d738b2b81e3f Extracting 7 s
+ d738b2b81e3f Extracting 7 s
+ 97cc3d80e1d9 Extracting 1 s
+ d738b2b81e3f Pull complete 
+ 97cc3d80e1d9 Pull complete 
+ shard2 Pulled 
+ Network tmp_default  Creating
+ Network tmp_default  Created
+ Volume social-lab-shard2-fresh-data  Creating
+ Volume social-lab-shard2-fresh-data  Created
+ Container social-lab-shard2  Creating
+ Container social-lab-shard2  Created
+ Container social-lab-shard2  Starting
+ Container social-lab-shard2  Started
+social-lab-shard2 Up 5 seconds
+social-lab-grafana Up 2 hours
+social-lab-prometheus Up 2 hours
+               total        used        free      shared  buff/cache   available
+Mem:             913         424          83           2         405         330
+{
+  ok: 1
+}
+true
+               total        used        free      shared  buff/cache   available
+Mem:             913         452         195           2         265         307
+ Container social-lab-config  Created
+ Container social-lab-config  Starting
+ Container social-lab-config  Started
+social-lab-config Up 5 seconds
+               total        used        free      shared  buff/cache   available
+Mem:             913         318          63           2         532         438
+{
+  ok: 1
+}
+true
+ Container social-lab-mongos  Created
+ Container social-lab-mongos  Starting
+ Container social-lab-mongos  Started
+social-lab-mongos Up 6 seconds
+social-lab-config Up 26 seconds
+               total        used        free      shared  buff/cache   available
+Mem:             913         387          93           2         432         370
+social-lab-mongos 85.94MiB / 256MiB
+social-lab-config 138.9MiB / 320MiB
+{
+  shardAdded: 'shard1rs',
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1797574853, i: 4 }),
+    signature: {
+      hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+      keyId: Long('0')
+    }
+  },
+  operationTime: Timestamp({ t: 1797574853, i: 4 })
+}
+{
+  shardAdded: 'shard2rs',
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1797574853, i: 17 }),
+    signature: {
+      hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+      keyId: Long('0')
+    }
+  },
+  operationTime: Timestamp({ t: 1797574853, i: 7 })
+}
+[
+  'shard1rs shard1rs/172.31.27.91:27021',
+  'shard2rs shard2rs/172.31.25.94:27022'
+]
+{
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1797574857, i: 8 }),
+    signature: {
+      hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+      keyId: Long('0')
+    }
+  },
+  operationTime: Timestamp({ t: 1797574857, i: 2 })
+}
+{
+  acknowledged: true,
+  insertedId: 'chunksize',
+  matchedCount: 0,
+  modifiedCount: 0,
+  upsertedCount: 1
+}
+{
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1797574857, i: 13 }),
+    signature: {
+      hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+      keyId: Long('0')
+    }
+  },
+  operationTime: Timestamp({ t: 1797574857, i: 13 })
+}
+{
+  collectionsharded: 'shardlab.posts_hashed',
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1797574857, i: 67 }),
+    signature: {
+      hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+      keyId: Long('0')
+    }
+  },
+  operationTime: Timestamp({ t: 1797574857, i: 67 })
+}
+{
+  collectionsharded: 'shardlab.posts_range',
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1797574857, i: 102 }),
+    signature: {
+      hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+      keyId: Long('0')
+    }
+  },
+  operationTime: Timestamp({ t: 1797574857, i: 102 })
+}
+{
+  shards: [
+    {
+      _id: 'shard1rs',
+      host: 'shard1rs/172.31.27.91:27021',
+      state: 1,
+      topologyTime: Timestamp({ t: 1797574853, i: 1 })
+    },
+    {
+      _id: 'shard2rs',
+      host: 'shard2rs/172.31.25.94:27022',
+      state: 1,
+      topologyTime: Timestamp({ t: 1797574853, i: 5 })
+    }
+  ],
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1797574857, i: 102 }),
+    signature: {
+      hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+      keyId: Long('0')
+    }
+  },
+  operationTime: Timestamp({ t: 1797574857, i: 102 })
+}

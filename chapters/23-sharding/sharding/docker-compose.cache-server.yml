@@ -1,0 +1,18 @@
+# YE CACHE WALI VM ka terminal hai (cache-server, private 172.31.27.91)
+# Chapter 23 fresh fleet: shard1 yahan hai, Redis ke saath.
+# WiredTiger cache 0.25GB (Mongo minimum), mem_limit 384m.
+#   MONGO_BIND=172.31.27.91 docker compose -f sharding/docker-compose.cache-server.yml up -d
+services:
+  shard1:
+    image: mongo:7
+    container_name: social-lab-shard1
+    ports:
+      - "${MONGO_BIND:-127.0.0.1}:27021:27017"
+    volumes:
+      - shard1_data:/data/db
+    command: ["--shardsvr", "--port", "27017", "--dbpath", "/data/db", "--replSet", "shard1rs", "--wiredTigerCacheSizeGB", "0.25", "--bind_ip_all"]
+    mem_limit: 384m
+    restart: "no"
+volumes:
+  shard1_data:
+    name: social-lab-shard1-fresh-data

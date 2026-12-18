@@ -6,8 +6,8 @@ Wahi 30,000 docs, wahi size, teen collections:
   posts_hashed     sahi shard key (dono shards)
 Har run ka waqt aur docs/s print hota hai. Machine
 configuration script/README mein likhi hai: har VM
-2 CPU / 913MiB, shard1 monitoring par, shard2+config+
-mongos stress par, balancer band.
+2 CPU / 913MiB, shard1 cache wali VM par, shard2 Grafana
+wali VM par, config+mongos stress par, balancer band.
   MONGOS_URI=mongodb://<ip>:27024 python3 insert-bench.py
 """
 import os, threading, time
