@@ -56,28 +56,32 @@ authorization — post ka maalik token wala user hai? Nahi to
   liye hai. Production mein off matlab koi bhi kisi ki post
   delete kar sakta hai.
 
-## Step 4 — Naapa hua nateeja (fleet, 2026-12-17)
+## Step 4 — Naapa hua nateeja (fresh fleet, 2026-12-18)
+
+Fresh 7-VM fleet (2026-12-18): app wali VM par sirf app
+(2 workers), database wali VM par MongoDB primary, replica
+wali par copy, cache wali par Redis, monitoring wali par
+Prometheus+Grafana, stress wali par k6, Kafka wali aage ke
+liye. Sab 2-core/913MB, private IP se baat.
+
 
 | Check | Pehle (flag off) | Baad mein (check on) |
 |---|---|---|
-| Bob alice ki post delete | **200 post deleted, feed 0** | **403 not your post, feed 1 post zinda** |
-| Alice apni post delete | 200 | 200, 5.7ms, feed 0 |
+| Bob alice ki post delete | **200 post deleted, 5.4ms** | **403 not your post, 4.0ms, post zinda** |
+| Alice apni post delete | 200 | 200, 4.9ms |
 | Baghair login DELETE | 401 | 401 invalid or expired session |
 | Baghair CSRF DELETE | 403 | 403 csrf token missing |
 | Ghalat id DELETE | 404 | 404 post not found |
 | Like body username "hacker" | token wala naam | token wala naam (unchanged) |
-| Redis sketch delete ke baad | key reh jati | key saaf (exists False) |
+| Redis sketch delete ke baad (cache wali VM) | key reh jati | key gayab [] |
 | Delete button browser mein | tha hi nahi | sirf apni post par* |
 | Normal flow | chalta tha | bob post, alice like, bob apni delete 200 |
 
 \* Button wali baat recording par browser mein dikhe gi;
 server ka 403 curl se sabit hai, wahi asal hifazat hai.
 
-Timings app-server curl samples, k6 nahi (stress/monitoring
-band; `load-testing/authorization.js` tayyar hai, flag on vs
-off 403 rasta). Hamla sirf apni app/fleet, fake data,
-defensive. Cleanup: users 10,002, posts 0, sessions 0,
-refresh 0, used 0, Redis keys 0, app band.
+Hamla sirf apni app/fleet, fake data, defensive. Test users
+aur un ki posts cleanup mein delete kar di hain.
 
 ## Chalana
 
