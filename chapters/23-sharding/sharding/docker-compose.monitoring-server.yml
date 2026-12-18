@@ -1,0 +1,27 @@
+# YE FILE GRAFANA WALI VM (monitoring-server, private 172.31.29.134) PAR CHALTI HAI.
+# Chapter 23 — LIGHT sharding playground, monitoring-server
+# wala hissa: sirf shard1. Kal (2026-12-17) sharding app+db
+# machines par rakha tha aur dono ~1GB machines wedge ho
+# gayi theen. Is dafa rs0 wali machines (app/db) ko haath
+# nahi lagaya: playground monitoring+stress par hai, jo
+# warna khaali baithe thay. WiredTiger cache 0.25GB (Mongo minimum; 0.1 par BadValue aata hai), mem
+# limit sakht — har qadam se pehle free -m dekho.
+# Hadd: har shard single mongod (production mein har shard
+# khud replica set), config single-member (production 3).
+#   MONGO_BIND=<monitoring-private-ip> docker compose \
+#     -f sharding/docker-compose.monitoring-server.yml up -d
+# Port sirf private IP par: MongoDB internet par kabhi nahi.
+services:
+  shard1:
+    image: mongo:7
+    container_name: social-lab-shard1
+    ports:
+      - "${MONGO_BIND:-127.0.0.1}:27021:27017"
+    volumes:
+      - shard1_data:/data/db
+    command: ["--shardsvr", "--port", "27017", "--dbpath", "/data/db", "--replSet", "shard1rs", "--wiredTigerCacheSizeGB", "0.25", "--bind_ip_all"]
+    mem_limit: 512m
+    restart: "no"
+volumes:
+  shard1_data:
+    name: social-lab-shard1-light-data

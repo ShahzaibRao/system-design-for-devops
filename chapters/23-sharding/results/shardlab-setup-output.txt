@@ -1,0 +1,88 @@
+bash: line 1: pip3: command not found
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'pymongo'
+{
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1797564839, i: 3 }),
+    signature: {
+      hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+      keyId: Long('0')
+    }
+  },
+  operationTime: Timestamp({ t: 1797564838, i: 3 })
+}
+{
+  acknowledged: true,
+  insertedId: 'chunksize',
+  matchedCount: 0,
+  modifiedCount: 0,
+  upsertedCount: 1
+}
+{
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1797564840, i: 4 }),
+    signature: {
+      hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+      keyId: Long('0')
+    }
+  },
+  operationTime: Timestamp({ t: 1797564840, i: 4 })
+}
+{
+  collectionsharded: 'shardlab.posts_hashed',
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1797564840, i: 58 }),
+    signature: {
+      hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+      keyId: Long('0')
+    }
+  },
+  operationTime: Timestamp({ t: 1797564840, i: 58 })
+}
+{
+  collectionsharded: 'shardlab.posts_range',
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1797564841, i: 47 }),
+    signature: {
+      hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+      keyId: Long('0')
+    }
+  },
+  operationTime: Timestamp({ t: 1797564841, i: 47 })
+}
+{
+  shards: [
+    {
+      _id: 'shard1rs',
+      host: 'shard1rs/172.31.29.134:27021',
+      state: 1,
+      topologyTime: Timestamp({ t: 1797564809, i: 2 })
+    },
+    {
+      _id: 'shard2rs',
+      host: 'shard2rs/172.31.29.235:27022',
+      state: 1,
+      topologyTime: Timestamp({ t: 1797564809, i: 6 })
+    }
+  ],
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1797564841, i: 47 }),
+    signature: {
+      hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+      keyId: Long('0')
+    }
+  },
+  operationTime: Timestamp({ t: 1797564841, i: 47 })
+}
+               total        used        free      shared  buff/cache   available
+Mem:             913         457         194           2         261         304
+rc=0
+4.18.3
+               total        used        free      shared  buff/cache   available
+Mem:             913         471         113           2         328         288

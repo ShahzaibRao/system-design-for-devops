@@ -1,0 +1,66 @@
+# YE FILE SIRF AIK HI MACHINE (local laptop) KE LIYE HAI — fleet par nahi chalti.
+# Chapter 23 — sharding playground aik hi machine par
+# (config + 2 shards + mongos). Fleet par pehle ye cluster
+# do machines par baanta tha, lekin database-server chapter
+# ke dauran wedged ho gaya (SSH banner timeout, Mongo ping
+# timeout) aur replica set ke secondary ne PRIMARY ban kar
+# data bacha liya. Playground phir app-server par chalaya,
+# imaandari se label karke: ye seekhne ki topology hai,
+# production ki nahi. Config single-member, har shard
+# single mongod (production mein config 3, har shard khud
+# replica set).
+#   MONGO_BIND=<private-ip> docker compose -f sharding/docker-compose.local.yml up -d
+# Initiate container ke andar se karo (mongosh localhost),
+# member host private IP:port rakho — mapped port par
+# remote initiate self-identity check par fail hota hai
+# (InvalidReplicaSetConfig, fleet par mila tha).
+services:
+  config:
+    image: mongo:7
+    container_name: social-lab-config
+    ports:
+      - "${MONGO_BIND:-127.0.0.1}:27020:27017"
+    volumes:
+      - config_data:/data/db
+    command: ["--configsvr", "--port", "27017", "--dbpath", "/data/db", "--replSet", "configrs", "--wiredTigerCacheSizeGB", "0.25", "--bind_ip_all"]
+    mem_limit: 384m
+    restart: unless-stopped
+
+  shard1:
+    image: mongo:7
+    container_name: social-lab-shard1
+    ports:
+      - "${MONGO_BIND:-127.0.0.1}:27021:27017"
+    volumes:
+      - shard1_data:/data/db
+    command: ["--shardsvr", "--port", "27017", "--dbpath", "/data/db", "--replSet", "shard1rs", "--wiredTigerCacheSizeGB", "0.25", "--bind_ip_all"]
+    mem_limit: 384m
+    restart: unless-stopped
+
+  shard2:
+    image: mongo:7
+    container_name: social-lab-shard2
+    ports:
+      - "${MONGO_BIND:-127.0.0.1}:27022:27017"
+    volumes:
+      - shard2_data:/data/db
+    command: ["--shardsvr", "--port", "27017", "--dbpath", "/data/db", "--replSet", "shard2rs", "--wiredTigerCacheSizeGB", "0.25", "--bind_ip_all"]
+    mem_limit: 384m
+    restart: unless-stopped
+
+  mongos:
+    image: mongo:7
+    container_name: social-lab-mongos
+    ports:
+      - "${MONGO_BIND:-127.0.0.1}:27024:27017"
+    command: ["mongos", "--configdb", "configrs/${CONFIG_HOST:-127.0.0.1:27020}", "--bind_ip_all", "--port", "27017"]
+    mem_limit: 384m
+    restart: unless-stopped
+
+volumes:
+  config_data:
+    name: social-lab-config-local-data
+  shard1_data:
+    name: social-lab-shard1-local-data
+  shard2_data:
+    name: social-lab-shard2-local-data

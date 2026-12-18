@@ -1,0 +1,26 @@
+# YE FILE DATABASE WALI VM (database-server) PAR CHALTI HAI — replica set primary.
+# Hamari fleet: database-server private IP 172.31.25.45.
+# Fleet par MONGO_BIND database-server ka private IP hai, taake
+# MongoDB internet par khula na ho. Local chalao to default
+# 127.0.0.1 hi rehne do.
+#   MONGO_BIND=<private-ip> docker compose -f replication/docker-compose.database-server.yml up -d
+# Volume ka naam jaan boojh kar purana wala hai
+# (social-lab-mongo-data): standalone se replica set banate
+# waqt wahi data volume dobara istemal hota hai, data copy
+# nahi karna parta. Lekin pehle mongodump backup lazmi hai —
+# replication backup nahi hai.
+services:
+  mongo:
+    image: mongo:7
+    container_name: social-lab-mongo
+    ports:
+      - "${MONGO_BIND:-127.0.0.1}:27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    command: ["--replSet", "rs0", "--wiredTigerCacheSizeGB", "0.25", "--bind_ip_all"]
+    mem_limit: 512m
+    restart: unless-stopped
+
+volumes:
+  mongo_data:
+    name: social-lab-mongo-data

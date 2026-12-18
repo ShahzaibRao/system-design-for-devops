@@ -1,0 +1,87 @@
+=== initiate configrs (stress) 2026-12-18T03:27:48Z
+Error response from daemon: container 8894fc3459adce4b1bc001c75b0d3dc1e7d02a193c9691ebdc73e3b425729a54 is not running
+               total        used        free      shared  buff/cache   available
+Mem:             913         306         251           2         356         450
+=== initiate shard2rs (stress) 2026-12-18T03:28:19Z
+{
+  ok: 1
+}
+true shard2rs
+               total        used        free      shared  buff/cache   available
+Mem:             913         314         235           2         364         442
+=== initiate shard1rs (monitoring) 2026-12-18T03:29:20Z
+=== initiate configrs + mongos up + addShard 2026-12-18T03:32:54Z
+{
+  ok: 1
+}
+true configrs
+ Container social-lab-mongos  Creating
+ Container social-lab-mongos  Created
+ Container social-lab-mongos  Starting
+ Container social-lab-mongos  Started
+social-lab-mongos Up 8 seconds 172.31.29.235:27024->27017/tcp
+social-lab-shard2 Up 33 seconds 172.31.29.235:27022->27017/tcp
+social-lab-config Up 33 seconds 172.31.29.235:27020->27017/tcp
+social-lab-mongos 83.08MiB / 192MiB
+social-lab-shard2 90.47MiB / 384MiB
+social-lab-config 153.2MiB / 320MiB
+               total        used        free      shared  buff/cache   available
+Mem:             913         423          79           2         411         338
+=== addShard via mongos 2026-12-18T03:33:24Z
+{
+  shardAdded: 'shard1rs',
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1797564809, i: 5 }),
+    signature: {
+      hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+      keyId: Long('0')
+    }
+  },
+  operationTime: Timestamp({ t: 1797564809, i: 5 })
+}
+{
+  shardAdded: 'shard2rs',
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1797564810, i: 7 }),
+    signature: {
+      hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+      keyId: Long('0')
+    }
+  },
+  operationTime: Timestamp({ t: 1797564809, i: 8 })
+}
+{
+  shards: [
+    {
+      _id: 'shard1rs',
+      host: 'shard1rs/172.31.29.134:27021',
+      state: 1,
+      topologyTime: Timestamp({ t: 1797564809, i: 2 })
+    },
+    {
+      _id: 'shard2rs',
+      host: 'shard2rs/172.31.29.235:27022',
+      state: 1,
+      topologyTime: Timestamp({ t: 1797564809, i: 6 })
+    }
+  ],
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1797564810, i: 7 }),
+    signature: {
+      hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+      keyId: Long('0')
+    }
+  },
+  operationTime: Timestamp({ t: 1797564810, i: 7 })
+}
+rc=0
+               total        used        free      shared  buff/cache   available
+Mem:             913         443         199           2         271         319
+social-lab-shard1 156MiB / 384MiB 0.62%
+social-lab-grafana 74.73MiB / 384MiB 0.08%
+social-lab-prometheus 25.71MiB / 256MiB 0.05%
+               total        used        free      shared  buff/cache   available
+Mem:             913         377         174           2         361         384

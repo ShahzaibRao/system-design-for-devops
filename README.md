@@ -36,6 +36,7 @@ Har episode mein chaar kaam hote hain: masla samjho, AI se sahi cheez maango, co
 | 20 — Database indexing | [chapters/20-db-indexing](chapters/20-db-indexing) | `ep20-db-indexing` |
 | 21 — Replication + read/write split | [chapters/21-replication](chapters/21-replication) | `ep21-replication` |
 | 22 — App-level read/write split | [chapters/22-app-read-write-split](chapters/22-app-read-write-split) | `ep22-app-read-write-split` |
+| 23 | [Sharding](chapters/23-sharding/) | Hashed vs range shard key, hot shard, distribution naapa gaya |
 
 ## Kisi chapter ko chalana
 ```bash

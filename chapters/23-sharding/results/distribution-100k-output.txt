@@ -1,0 +1,26 @@
+=== distribution 100k + single agg 2026-12-18T03:42:25Z
+posts_unsharded total 100000
+  shard1rs 100000 100.0%
+  shard2rs 0 0.0%
+posts_range total 30000
+  shard1rs 30000 100.0%
+  shard2rs 0 0.0%
+posts_hashed total 100000
+  shard1rs 49915 49.9%
+  shard2rs 50085 50.1%
+chunks:
+  {'_id': {'shard': 'shard1rs'}, 'chunks': 6}
+  {'_id': {'shard': 'shard2rs'}, 'chunks': 4}
+shardlab primary: {'_id': 'shardlab', 'primary': 'shard1rs', 'partitioned': False, 'version': {'uuid': Binary(b'\xdf\x9b\x95\xee\x95\x98N\x10\x81 \x11\xc7\xbd\xfdE\xdb', 4), 'timestamp': Timestamp(1797564838, 1), 'lastMod': 1}}
+               total        used        free      shared  buff/cache   available
+Mem:             913         554          74           2         285         211
+posts_unsharded [{'_id': None, 'total': 70000000, 'n': 100000}] seconds=0.18
+posts_hashed [{'_id': None, 'total': 70000000, 'n': 100000}] seconds=0.13
+posts_unsharded [{'_id': None, 'total': 70000000, 'n': 100000}] seconds=0.18
+posts_hashed [{'_id': None, 'total': 70000000, 'n': 100000}] seconds=0.13
+rc=0
+social-lab-shard1 255.7MiB / 512MiB 0.57%
+social-lab-grafana 49.46MiB / 384MiB 0.06%
+social-lab-prometheus 20.59MiB / 256MiB 0.00%
+               total        used        free      shared  buff/cache   available
+Mem:             913         535          69           2         308         229

@@ -1,0 +1,15 @@
+=== agg scan bench 100k docs, client app-server, 8 threads x3 2026-12-18T03:38:06Z
+posts_unsharded queries=32 seconds=5.02 queries_per_sec=6.37 docs_scanned_per_sec=637098
+rc=124
+               total        used        free      shared  buff/cache   available
+Mem:             913         382         193           2         338         384
+social-lab-shard1 380.6MiB / 384MiB 17.52%
+social-lab-grafana 57.12MiB / 384MiB 0.12%
+social-lab-prometheus 23.12MiB / 256MiB 0.06%
+               total        used        free      shared  buff/cache   available
+Mem:             913         663          58           2         191         100
+social-lab-mongos 38.07MiB / 320MiB 0.07%
+social-lab-shard2 206.7MiB / 384MiB 0.55%
+social-lab-config 119.3MiB / 320MiB 0.92%
+               total        used        free      shared  buff/cache   available
+Mem:             913         554          70           2         288         210

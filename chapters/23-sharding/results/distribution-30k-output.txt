@@ -1,0 +1,15 @@
+posts_unsharded total 30000
+  shard1rs 30000 100.0%
+  shard2rs 0 0.0%
+posts_range total 30000
+  shard1rs 30000 100.0%
+  shard2rs 0 0.0%
+posts_hashed total 30000
+  shard1rs 14999 50.0%
+  shard2rs 15001 50.0%
+chunks:
+  {'_id': {'shard': 'shard1rs'}, 'chunks': 5}
+  {'_id': {'shard': 'shard2rs'}, 'chunks': 4}
+shardlab primary: {'_id': 'shardlab', 'primary': 'shard1rs', 'partitioned': False, 'version': {'uuid': Binary(b'\xdf\x9b\x95\xee\x95\x98N\x10\x81 \x11\xc7\xbd\xfdE\xdb', 4), 'timestamp': Timestamp(1797564838, 1), 'lastMod': 1}}
+               total        used        free      shared  buff/cache   available
+Mem:             913         507          83           2         322         257

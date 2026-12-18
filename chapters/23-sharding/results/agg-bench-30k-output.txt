@@ -1,0 +1,5 @@
+posts_unsharded queries=32 seconds=1.56 queries_per_sec=20.55 docs_scanned_per_sec=616541
+posts_range queries=32 seconds=2.25 queries_per_sec=14.25 docs_scanned_per_sec=427533
+posts_hashed queries=32 seconds=1.21 queries_per_sec=26.38 docs_scanned_per_sec=791325
+               total        used        free      shared  buff/cache   available
+Mem:             913         534          99           2         279         225
