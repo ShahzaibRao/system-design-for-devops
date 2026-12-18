@@ -25,6 +25,7 @@ import redis
 
 MONGO_URI = os.environ.get("MONGO_URI", "mongodb://localhost:27017")
 FILTER_ENABLED = os.environ.get("FILTER_ENABLED", "true").lower() == "true"
+FILTER_CAPACITY = int(os.environ.get("FILTER_CAPACITY", "10000"))
 # Chapter 6: bcrypt cost. Default 12 hai, yehi production wali setting hai.
 # Cost 1 barhana matlab kaam dugna. Env se sirf is liye diya hai taake
 # load test mein naap saken ke cost badalne se throughput par kya asar
@@ -223,7 +224,7 @@ def get_unique_views(post_id):
         return None
 
 # Filter RAM mein rehta hai. Database asal sach hai, filter sirf pehla jawab hai.
-username_filter = BloomFilter(capacity=10000, error_rate=0.01)
+username_filter = BloomFilter(capacity=FILTER_CAPACITY, error_rate=0.01)
 stats = {"usernames_loaded": 0, "db_queries": 0, "db_queries_saved": 0}
 
 # Chapter 5: metrics. Counter sirf barhta hai, kabhi kam nahi hota.

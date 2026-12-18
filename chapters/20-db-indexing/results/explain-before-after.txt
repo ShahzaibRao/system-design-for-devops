@@ -1,0 +1,18 @@
+=== BEFORE compound index ===
+indexes ['_id_', 'created_at_-1']
+global feed run docs 20 ms 183.7
+global feed explain nReturned= 20 keysExamined= 0 docsExamined= 200000 execMs= 182
+username feed run docs 20 ms 201.5
+username feed explain nReturned= 20 keysExamined= 0 docsExamined= 200000 execMs= 201
+indexes before drop ['_id_', 'created_at_-1', 'username_1_created_at_-1__id_-1', 'created_at_-1__id_-1']
+dropped created_at_-1
+indexes after ['_id_', 'username_1_created_at_-1__id_-1', 'created_at_-1__id_-1']
+_id_ [('_id', 1)]
+username_1_created_at_-1__id_-1 [('username', 1), ('created_at', -1), ('_id', -1)]
+created_at_-1__id_-1 [('created_at', -1), ('_id', -1)]
+=== AFTER compound index ===
+indexes ['_id_', 'username_1_created_at_-1__id_-1', 'created_at_-1__id_-1']
+global feed run docs 20 ms 3.4
+global feed explain nReturned= 20 keysExamined= 20 docsExamined= 20 execMs= 0
+username feed run docs 20 ms 3.3
+username feed explain nReturned= 20 keysExamined= 20 docsExamined= 20 execMs= 0

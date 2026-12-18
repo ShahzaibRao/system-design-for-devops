@@ -134,3 +134,60 @@ prefix cover karta hai.
 - Aik hi database server hai ab bhi. Agla qadam replication
   hai: database gir jaye to app bhi girti hai, aur reads aik hi
   machine par hain.
+
+
+## Scale measurement — asal headline (fresh fleet, 2026-12-18)
+
+Har VM **2 core / 913MB RAM**: app 172.31.24.99 (`--workers 2`),
+database 172.31.18.35, cache 172.31.27.91, monitoring
+172.31.25.94, stress 172.31.24.157. **200,000 posts**, feed cache
+**band** dono taraf (warna HIT index ka farq chhupa deta).
+
+### Explain: wahi query, wahi data
+
+| Query | Pehle (sirf `created_at_-1`) | Baad (compound) |
+|---|---|---|
+| Global feed limit 20 | examined **200,000**, 182ms | examined **20**, 0ms |
+| Username feed limit 20 | examined **200,000**, 201ms | examined **20**, 0ms |
+
+Indexes baad mein: `created_at_-1__id_-1` aur
+`username_1_created_at_-1__id_-1`; purana `created_at_-1` drop
+kiya gaya (migration note code mein hai).
+
+### Load: 50 users, 30s, cache band
+
+| Index | Req/s | Avg | p90 | p95 | k6 data received |
+|---|---|---|---|---|---|
+| Pehle | 5.10 | 9.71s | 10.71s | 10.75s | 940 kB |
+| **Compound** | **235.1** | 211.9ms | 259.9ms | **277.5ms** | 33 MB |
+
+**46 guna capacity, wahi machine**, sirf index ka order theek kiya.
+Data received zyada hai kyunke jawab 35 guna zyada mile; database
+data per request baad mein 4.43 KB hai (cache band hai, har jawab
+database se ban raha hai — cache Chapter 18 mein tha, index us ke
+neeche wala asal ilaaj hai).
+
+![App feed](images/app-feed.png)
+
+### Commands, tartib se, har VM labelled
+
+**Ye main app wali VM ke terminal par run kar raha hun** (172.31.24.99):
+
+```bash
+FILTER_ENABLED=true FILTER_CAPACITY=120000 BCRYPT_ROUNDS=12 RATE_LIMIT_ENABLED=true MONGO_URI=mongodb://172.31.18.35:27017 REDIS_URL=redis://172.31.27.91:6379/0 FEED_CACHE_ENABLED=false .venv/bin/uvicorn main:app --host 0.0.0.0 --port 8000 --workers 2
+```
+
+**Ye mera stress server hai, yahan main k6 ki command run kar raha hun** (172.31.24.157):
+
+```bash
+BASE_URL=http://172.31.24.99:8000 VUS=50 DURATION=30s k6 run --quiet load-testing/feed-cache.js
+```
+
+**Database wali VM ka terminal** (172.31.18.35):
+
+```bash
+docker compose -f docker-compose.database-server.yml up -d
+```
+
+Cleanup: 200,000 posts delete, users 110,002, compound indexes
+rehte hain. Raw: [`results/`](results/).
