@@ -1,0 +1,13 @@
+# YE FILE STRESS SERVER (stress-testing, private 172.31.24.157) PAR CHALTI HAI.
+# Chapter 08 — sirf k6 yahan hai. Fleet par k6 binary se chalta hai;
+# viewer ke liye ye compose wahi script container mein chalata hai.
+# BASE_URL app wali VM ka private IP hai.
+services:
+  k6:
+    image: grafana/k6:0.57.0
+    container_name: social-lab-k6
+    volumes:
+      - ./load-testing:/scripts:ro
+    environment:
+      - BASE_URL=http://172.31.24.99:8000
+    command: ["run", "/scripts/check-username.js"]

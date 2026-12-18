@@ -1,0 +1,15 @@
+# YE FILE APP WALI VM (app-server, private 172.31.24.99) PAR CHALTI HAI.
+# Chapter 10 — sirf app yahan hai, uvicorn --workers 2 (dono cores).
+# MongoDB database wali VM (172.31.18.35) par hai, Redis cache wali VM
+# (172.31.27.91) par, Kafka kafka wali VM (172.31.20.52) par.
+services:
+  app:
+    build: .
+    container_name: social-lab-app
+    ports:
+      - "8000:8000"
+    environment:
+      - MONGO_URI=mongodb://172.31.18.35:27017
+      - REDIS_URL=redis://172.31.27.91:6379/0
+      - KAFKA_BOOTSTRAP_SERVERS=172.31.20.52:9092
+    restart: unless-stopped

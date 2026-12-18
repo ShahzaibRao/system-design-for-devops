@@ -165,16 +165,6 @@ Script tayyar hai: `load-testing/feed.js` — stress VM par
   banta. Ye aik line Chapter 11 ke hamlay ko pehle din se
   rok rahi hai.
 
-
-## Asal browser capture (2026-12-18)
-
-Ye screenshot asal chalti hui app ka hai (app-server par,
-SSH tunnel se headless browser capture), feed mein asal posts
-ke saath — page bilkul waisa dikhta hai jaisa deploy karne par
-tumhein dikhe ga.
-
-![Feed page asal app se](images/app-feed.png)
-
 ## Kamzoriyan baaki
 
 - **Session nahi hai.** Username request body/form se aata
