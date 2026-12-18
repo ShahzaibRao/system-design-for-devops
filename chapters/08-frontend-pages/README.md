@@ -286,3 +286,29 @@ BASE_URL=http://172.31.24.99:8000 VUS=50 DURATION=30s k6 run --quiet load-testin
 
 Raw outputs sirf supporting evidence hain, asal numbers upar wali
 tables mein hain: [`results/`](results/) (jahan maujood ho).
+
+## Fresh fleet results (2026-12-18, dobara perform kiya)
+
+7 VM topology: app 172.31.24.99 (--workers 2), MongoDB
+172.31.18.35 + replica 172.31.28.7, monitoring 172.31.25.94,
+stress 172.31.24.157, cache 172.31.27.91, kafka 172.31.20.52.
+Users 110,002 base, `FILTER_CAPACITY=120000` (code mein ab env
+se aata hai — 10,000 hardcoded capacity 110k users par saturate
+ho jati thi). Browser SSH tunnel + headless Chromium se verify,
+app public nahi kholi.
+
+| Flow | Jawab | Waqt |
+|---|---|---|
+| Pages/static (/, signup, login, css, js) | 200 | 1.3–1.7ms, root pehli 9.6ms |
+| Missing file | 404 | 1.1ms |
+| Username check available / taken | true / false | 1.9ms / 2.6ms |
+| Signup / duplicate | 201 / 400 | 316.6ms / 2.3ms |
+| Login sahi / ghost user | 200 / 401 generic | 292.8ms / 3.0ms |
+| 5 ghalat → 6th | 401 ×5 → 429 Retry-After 60 | ~291ms → 1.9ms |
+| Sahi password block mein | 429 | 1.4ms |
+
+Browser mein taken par button disabled, available green, login
+success, aur 429 message 60 seconds ke saath screen par dekha.
+
+![Signup taken](screenshots/browser-signup-taken.png)
+![Login 429](screenshots/browser-login-429.png)
