@@ -1,0 +1,32 @@
+ye mera stress server hai, yahan main k6 ki command run kar raha hun
+BASE_URL=http://172.31.24.99:8000 VUS=50 DURATION=30s DEEP_CURSOR=2026-01-01T00:00:21_6b24bf1b49eef719bd886716 k6 run --quiet ~/load-testing/cursor-pagination.js
+posts=200000 deep=page10000 app=2core/913MB workers=2
+launched
+     checks.........................: 100.00% 400 out of 400
+     data_received..................: 1.8 MB  52 kB/s
+     data_sent......................: 52 kB   1.5 kB/s
+     http_req_duration..............: avg=4.43s    min=10.04ms med=3.72s    max=10.05s   p(90)=9.1s     p(95)=9.25s   
+     http_req_failed................: 0.00%   0 out of 400
+     http_reqs......................: 400     11.143175/s
+
+     ✓ first page 200
+     ✓ deep page 200
+
+     checks.........................: 100.00% 400 out of 400
+     data_received..................: 1.8 MB  52 kB/s
+     data_sent......................: 52 kB   1.5 kB/s
+     http_req_blocked...............: avg=396.89µs min=2.77µs  med=5.19µs   max=7.31ms   p(90)=1.11ms   p(95)=3.06ms  
+     http_req_connecting............: avg=378.16µs min=0s      med=0s       max=6.85ms   p(90)=1.03ms   p(95)=2.99ms  
+     http_req_duration..............: avg=4.43s    min=10.04ms med=3.72s    max=10.05s   p(90)=9.1s     p(95)=9.25s   
+       { expected_response:true }...: avg=4.43s    min=10.04ms med=3.72s    max=10.05s   p(90)=9.1s     p(95)=9.25s   
+     http_req_failed................: 0.00%   0 out of 400
+     http_req_receiving.............: avg=159.99µs min=37.57µs med=127.58µs max=963.69µs p(90)=268.45µs p(95)=312.21µs
+     http_req_sending...............: avg=98.76µs  min=8.72µs  med=21.2µs   max=952.86µs p(90)=505.09µs p(95)=705.36µs
+     http_req_tls_handshaking.......: avg=0s       min=0s      med=0s       max=0s       p(90)=0s       p(95)=0s      
+     http_req_waiting...............: avg=4.43s    min=9.91ms  med=3.72s    max=10.05s   p(90)=9.1s     p(95)=9.25s   
+     http_reqs......................: 400     11.143175/s
+     iteration_duration.............: avg=8.86s    min=7.26s   med=8.88s    max=10.16s   p(90)=9.34s    p(95)=9.61s   
+     iterations.....................: 200     5.571588/s
+     vus............................: 44      min=44         max=50
+     vus_max........................: 50      min=50         max=50
+

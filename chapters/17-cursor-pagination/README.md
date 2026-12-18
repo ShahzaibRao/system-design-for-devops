@@ -120,3 +120,64 @@ saboot upar wale numbers hain.
   indexing chapter mein compound index se khatam ho ga.
 - Har feed request ab bhi MongoDB + 20 PFCOUNT karti hai.
   Agla chapter cache hai.
+
+
+## Scale measurement — asal headline (fresh fleet, 2026-12-18)
+
+Har VM **2 core / 913MB RAM**: app 172.31.24.99 (`--workers 2`),
+database 172.31.18.35, cache 172.31.27.91, monitoring
+172.31.25.94, stress 172.31.24.157. **200,000 seed posts.**
+
+### Aakhri page (page 10,000, limit 20): offset vs cursor
+
+| Tareeqa | Docs examined | Waqt | Jawab |
+|---|---|---|---|
+| Offset `skip(199980)` | **200,000** | **339ms** (runs 362/335/334ms) | wahi 20 posts |
+| **Cursor seek** | **21** | **~1ms** | wahi 20 posts |
+
+Database ka kaam takreeban **10,000 guna kam**, jawab aik jaisa.
+Payload bhi aik jaisa: pehli page 4,372 B, gehri page 4,241 B —
+data nahi bacha, database ki mehnat bachi, yehi asal bachat hai.
+
+### Load: gehri page vs pehli page ki hadd
+
+| k6 test (50 VU, 30s) | Req/s | Avg | p95 | Data received |
+|---|---|---|---|---|
+| Sirf gehri page (cursor) | 234.8 | 212.5ms | 310.0ms | 32 MB |
+| Pehli + gehri page | 11.1 | 4.43s | 9.25s | 1.8 MB |
+
+Imaandari: pehli page abhi `COLLSCAN + SORT` hai (200,000 docs,
+186ms akeli query) kyunke sort do fields ka hai aur index aik field
+ka — ye Chapter 20 indexing mein theek ho ga. Cursor gehri page ko
+sasta karta hai, pehli page ka sort alag masla hai.
+
+![App feed](images/app-feed.png)
+
+### Commands, tartib se, har VM labelled
+
+**Ye main app wali VM ke terminal par run kar raha hun** (172.31.24.99):
+
+```bash
+FILTER_ENABLED=true FILTER_CAPACITY=120000 BCRYPT_ROUNDS=12 RATE_LIMIT_ENABLED=true MONGO_URI=mongodb://172.31.18.35:27017 REDIS_URL=redis://172.31.27.91:6379/0 .venv/bin/uvicorn main:app --host 0.0.0.0 --port 8000 --workers 2
+```
+
+**Ye mera stress server hai, yahan main k6 ki command run kar raha hun** (172.31.24.157):
+
+```bash
+BASE_URL=http://172.31.24.99:8000 VUS=50 DURATION=30s DEEP_ONLY=1 DEEP_CURSOR=<page-9999-ka-next_cursor> k6 run --quiet load-testing/cursor-pagination.js
+```
+
+**Database wali VM ka terminal** (172.31.18.35):
+
+```bash
+docker compose -f docker-compose.database-server.yml up -d
+```
+
+**Ye cache wali VM ka terminal hai** (172.31.27.91):
+
+```bash
+docker compose -f docker-compose.cache-server.yml up -d
+```
+
+Cleanup: 200,000 seed posts delete, posts 0, users 110,002.
+Raw: [`results/`](results/).

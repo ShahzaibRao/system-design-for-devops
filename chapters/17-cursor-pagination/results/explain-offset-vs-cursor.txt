@@ -1,0 +1,14 @@
+--- OFFSET skip(199980) limit(20) sort created_at desc ---
+offset run 0 docs 20 ms 361.7 first scale post 20 pagination test content
+offset run 1 docs 20 ms 334.6 first scale post 20 pagination test content
+offset run 2 docs 20 ms 334.2 first scale post 20 pagination test content
+offset explain nReturned= 20 totalKeysExamined= 0 totalDocsExamined= 200000 executionTimeMillis= 339
+marker post: scale post 21 pagination test content 2026-01-01 00:00:21 6b24bf1b49eef719bd886716
+--- CURSOR seek limit(20) ---
+cursor run 0 docs 20 ms 1.7 first scale post 20 pagination test content
+cursor run 1 docs 20 ms 1.1 first scale post 20 pagination test content
+cursor run 2 docs 20 ms 0.9 first scale post 20 pagination test content
+cursor explain nReturned= 20 totalKeysExamined= 21 totalDocsExamined= 21 executionTimeMillis= 0
+cursor_for_k6= 2026-01-01T00:00:21_6b24bf1b49eef719bd886716
+first payload_bytes= 4372
+deep payload_bytes= 4241
