@@ -1,14 +1,15 @@
-# Chapter 21 — secondary + arbiter (app-server par chalega).
+# Ye replica wali VM ka terminal hai (replica-server, 172.31.28.7)
+# Chapter 21 — secondary + arbiter yahan chalega.
 # Secondary data ki doosri copy hai; arbiter data nahi rakhta,
 # sirf election mein vote deta hai. Teen votes is liye chahiye
 # ke majority (2) hamesha saaf bane — 2 members mein aik gir
 # jaye to baaki aik akela primary nahi ban sakta.
-# Hadd imaandari se: hamaray paas 2 machines hain, is liye
-# secondary aur arbiter aik hi machine par hain. Database
-# machine gir jaye to election ho jaye gi (secondary+arbiter
-# majority), lekin app machine gir jaye to primary majority
-# kho de ga aur writes ruk jayen gi. Production mein teeno
-# members alag machines/AZ mein hote hain.
+# Hadd imaandari se: secondary aur arbiter aik hi replica
+# wali VM par hain. Database machine gir jaye to election
+# ho jaye gi (secondary+arbiter majority), lekin replica
+# machine gir jaye to primary majority kho de ga aur writes
+# ruk jayen gi. Production mein teeno members alag
+# machines/AZ mein hote hain.
 #   MONGO_BIND=<private-ip> docker compose -f replication/docker-compose.secondary.yml up -d
 services:
   mongo2:
@@ -19,7 +20,7 @@ services:
     volumes:
       - mongo2_data:/data/db
     command: ["--replSet", "rs0", "--wiredTigerCacheSizeGB", "0.25", "--bind_ip_all"]
-    mem_limit: 448m
+    mem_limit: 640m
     restart: unless-stopped
 
   mongo3:
@@ -30,7 +31,7 @@ services:
     volumes:
       - mongo3_data:/data/db
     command: ["--replSet", "rs0", "--wiredTigerCacheSizeGB", "0.25", "--bind_ip_all"]
-    mem_limit: 192m
+    mem_limit: 256m
     restart: unless-stopped
 
 volumes:

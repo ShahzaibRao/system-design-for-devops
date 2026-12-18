@@ -1,0 +1,43 @@
+2026-12-18T06:14:14Z
++ date -u +%FT%TZ
++ docker exec social-lab-mongo mongosh --quiet --eval '
+const d=db.getSiblingDB("repltest21");
+d.docs.drop();
+let t=Date.now(); d.docs.insertOne({_id:"repltest-1",v:1}); print("insert1_ms",Date.now()-t);
+let docs=[]; for(let i=0;i<1000;i++) docs.push({_id:"bulk-"+i,v:i});
+t=Date.now(); d.docs.insertMany(docs); print("insert1000_ms",Date.now()-t);
+print("primary_count",d.docs.countDocuments());
+print("users",db.getSiblingDB("social_lab").users.countDocuments());
+'
+insert1_ms 78
+insert1000_ms 27
+primary_count 1001
+users 110002
++ sleep 2
+--- secondary read (replica VM via primary mongosh readPref secondary)
++ echo '--- secondary read (replica VM via primary mongosh readPref secondary)'
++ docker exec social-lab-mongo mongosh --quiet --eval '
+db.getMongo().setReadPref("secondary");
+const d=db.getSiblingDB("repltest21");
+print("secondary_repltest1",JSON.stringify(d.docs.findOne({_id:"repltest-1"})));
+print("secondary_count",d.docs.countDocuments());
+'
+secondary_repltest1 {"_id":"repltest-1","v":1}
+secondary_count 1001
+insert1000_b_ms 48
+secondary_catchup_ms_from_insert_end 7 count 2001
+social-lab-mongo-secondary
+social-lab-mongo-arbiter Up 50 minutes
+172.31.18.35:27017 PRIMARY 1
+172.31.28.7:27017 (not reachable/healthy) 0
+172.31.28.7:27018 ARBITER 1
+w1_ack_ms 4 {"acknowledged":true,"insertedId":"w1-doc"}
+majority_err_ms 5021 WriteConcernFailed {"code":64,"codeName":"WriteConcernFailed","errmsg":"waiting for replication timed out","errInfo":{"wtimeout":true,"writeConcern":{"w":"majority","wtimeout":5000,"provenance":"clientSupplied"}}}
+primary_count_after 2003
+majority_doc_on_primary {"_id":"majority-doc"}
+social-lab-mongo-secondary
+172.31.18.35:27017 PRIMARY 1
+172.31.28.7:27017 SECONDARY 1
+172.31.28.7:27018 ARBITER 1
+secondary_count_after_restart 2003
+secondary_majority_doc {"_id":"majority-doc"}
