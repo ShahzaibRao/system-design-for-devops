@@ -1,0 +1,5 @@
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+likes-group     post-likes      0          10211           13566           3355            -               -               -
+likes-group     post-likes      2          10311           13697           3386            -               -               -
+likes-group     post-likes      1          10190           13436           3246            -               -               -

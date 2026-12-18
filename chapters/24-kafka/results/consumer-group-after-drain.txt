@@ -1,0 +1,5 @@
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                             HOST            CLIENT-ID
+likes-group     post-likes      0          13566           13566           0               kafka-python-2.2.3-ebdfc0dd-b1d8-4eb9-996c-8a4256c0a3bf /172.31.24.99   kafka-python-2.2.3
+likes-group     post-likes      2          13697           13697           0               kafka-python-2.2.3-ebdfc0dd-b1d8-4eb9-996c-8a4256c0a3bf /172.31.24.99   kafka-python-2.2.3
+likes-group     post-likes      1          13436           13436           0               kafka-python-2.2.3-ebdfc0dd-b1d8-4eb9-996c-8a4256c0a3bf /172.31.24.99   kafka-python-2.2.3

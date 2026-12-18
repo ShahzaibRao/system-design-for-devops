@@ -1,0 +1,27 @@
+# Ye replica wali VM ka terminal hai (replica-server, private 172.31.28.7)
+# Sirf MongoDB SECONDARY + ARBITER yahan hain. Primary database-server
+# (172.31.18.35) par hai.
+services:
+  mongo-secondary:
+    image: mongo:7
+    container_name: social-lab-mongo-secondary
+    restart: unless-stopped
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    ports:
+      - "172.31.28.7:27017:27017"
+    volumes:
+      - mongo-secondary-data:/data/db
+    mem_limit: 640m
+  mongo-arbiter:
+    image: mongo:7
+    container_name: social-lab-mongo-arbiter
+    restart: unless-stopped
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    ports:
+      - "172.31.28.7:27018:27017"
+    volumes:
+      - mongo-arbiter-data:/data/db
+    mem_limit: 256m
+volumes:
+  mongo-secondary-data:
+  mongo-arbiter-data:

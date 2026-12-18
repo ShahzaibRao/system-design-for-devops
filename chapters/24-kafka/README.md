@@ -61,10 +61,10 @@ raftaar se khaata hai.** Raw:
 
 | VM | Private IP | Kya chalta hai |
 |---|---|---|
-| App wali VM (app-server) | 172.31.17.215 | app (uvicorn :8000), `KAFKA_LIKES_ENABLED=true/false` |
-| Database wali VM (database-server) | 172.31.25.45 | MongoDB rs0 + Redis + **consumer** (`consumer.py`) |
-| Grafana wali VM (monitoring-server) | 172.31.29.134 | Kafka broker (`kafka/docker-compose.monitoring-server.yml`, :9092) + Prometheus/Grafana |
-| Stress server (stress-testing) | 172.31.29.235 | k6 (`load-testing/kafka-likes.js`) |
+| App wali VM (app-server) | 172.31.24.99 | app (uvicorn :8000), `KAFKA_LIKES_ENABLED=true/false` |
+| Database wali VM (database-server) | 172.31.18.35 | MongoDB rs0 + Redis + **consumer** (`consumer.py`) |
+| Grafana wali VM (monitoring-server) | 172.31.20.52 | Kafka broker (`kafka/docker-compose.monitoring-server.yml`, :9092) + Prometheus/Grafana |
+| Stress server (stress-testing) | 172.31.24.157 | k6 (`load-testing/kafka-likes.js`) |
 
 Consumer pehle app wali VM par rakha tha — wo app ka
 CPU kha raha tha (async 100 VU p95 477.7ms). Database
@@ -80,22 +80,22 @@ ruk jaye ga — ye hadd saaf hai.
 
 1. **Ye Grafana wali VM ka terminal hai**, yahan Kafka
    broker start kar raha hun:
-   `KAFKA_BIND=172.31.29.134 KAFKA_ADVERTISED_HOST=172.31.29.134 docker compose -f kafka/docker-compose.monitoring-server.yml up -d`
+   `KAFKA_BIND=172.31.20.52 KAFKA_ADVERTISED_HOST=172.31.20.52 docker compose -f kafka/docker-compose.monitoring-server.yml up -d`
 2. **Ye main app wali VM ke terminal par run kar raha
    hun** (async mode):
-   `KAFKA_LIKES_ENABLED=true KAFKA_BOOTSTRAP_SERVERS=172.31.29.134:9092 MONGO_URI="mongodb://172.31.25.45:27017,172.31.17.215:27017,172.31.17.215:27018/?replicaSet=rs0&readPreference=secondaryPreferred" REDIS_URL=redis://172.31.25.45:6379/0 uvicorn main:app --host 0.0.0.0 --port 8000`
+   `KAFKA_LIKES_ENABLED=true KAFKA_BOOTSTRAP_SERVERS=172.31.20.52:9092 MONGO_URI="mongodb://172.31.18.35:27017,172.31.24.99:27017,172.31.24.99:27018/?replicaSet=rs0&readPreference=secondaryPreferred" REDIS_URL=redis://172.31.18.35:6379/0 uvicorn main:app --host 0.0.0.0 --port 8000`
    Sync naapna ho to sirf `KAFKA_LIKES_ENABLED=false`.
 3. **Ye database wali VM ka terminal hai**, yahan
    consumer chala raha hun:
-   `MONGO_URI="mongodb://172.31.25.45:27017,172.31.17.215:27017,172.31.17.215:27018/?replicaSet=rs0" KAFKA_BOOTSTRAP_SERVERS=172.31.29.134:9092 REDIS_URL=redis://172.31.25.45:6379/0 python3 consumer.py`
+   `MONGO_URI="mongodb://172.31.18.35:27017,172.31.24.99:27017,172.31.24.99:27018/?replicaSet=rs0" KAFKA_BOOTSTRAP_SERVERS=172.31.20.52:9092 REDIS_URL=redis://172.31.18.35:6379/0 python3 consumer.py`
 4. **Ye mera stress server hai, yahan main k6 ki command
    run kar raha hun:**
-   `k6 run -e BASE_URL=http://172.31.17.215:8000 -e VUS=100 -e DURATION=20s -e USERNAME=<user> -e PASSWORD=<pass> -e POST_ID=<id> load-testing/kafka-likes.js`
+   `k6 run -e BASE_URL=http://172.31.24.99:8000 -e VUS=100 -e DURATION=20s -e USERNAME=<user> -e PASSWORD=<pass> -e POST_ID=<id> load-testing/kafka-likes.js`
    VUS 10 → 50 → 100 → 200 barhao, har run se pehle
    `free -m` app wali VM par dekho.
 5. **Ye Grafana wali VM ka terminal hai**, yahan lag
    dekh raha hun:
-   `docker exec social-lab-kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server 172.31.29.134:9092 --describe --group likes-group`
+   `docker exec social-lab-kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server 172.31.20.52:9092 --describe --group likes-group`
 
 Load test mein `RATE_LIMIT_ENABLED=false` rakha tha
 warna login rate limit naap bigaar deta — production
@@ -112,7 +112,7 @@ Grafana screenshot nahi ban saka: image renderer plugin
 installed nahi (`No image renderer available`) aur
 headless browser maujood nahi tha. Dashboard ke metrics
 Prometheus se verify kiye (`up=1`, target
-172.31.17.215:8000 healthy) —
+172.31.24.99:8000 healthy) —
 [results/prometheus-evidence.txt](results/prometheus-evidence.txt).
 Nakli screenshot nahi banaya.
 
@@ -136,3 +136,53 @@ Nakli screenshot nahi banaya.
 - Session/post reads ab bhi har request par database ko
   chhuti hain — app CPU hi asal ceiling hai, agla
   qadam wahan hai (cache/connection pooling).
+
+
+## Scale measurement — asal headline (fresh fleet, 2026-12-18)
+
+Har VM **2 core / 913MB RAM**, har kaam ki apni machine: app
+172.31.24.99 (`--workers 2`, consumer yahin), database
+172.31.18.35, replica 172.31.28.7, cache 172.31.27.91,
+**kafka 172.31.20.52 (sirf broker)**, monitoring 172.31.25.94,
+stress 172.31.24.157.
+
+| Like rasta | Users | Req/s | Avg | p95 | k6 data received | Lag |
+|---|---|---|---|---|---|---|
+| Sync (Mongo write) | 50, 30s | 401.5 | 123.0ms | 168.7ms | 6.4 MB | — |
+| Async (Kafka event) | 50, 30s | 407.3 | 121.2ms | 183.9ms | 6.5 MB | 0 |
+| **Async, consumer BAND** | 50, 20s | **491.0** | 100.1ms | 153.6ms | 5.3 MB | **9,987** |
+
+Imaandari: Kafka ne rate nahi barhaya — app CPU ceiling hai dono
+taraf. Asal saboot burst hai: consumer band, 9,988 likes qabool,
+errors zero, lag 9,987 queue mein khara; consumer on → 45s ke
+andar lag **0**, aik event gum nahi. Kafka shock absorber hai,
+throughput ka jadoo nahi.
+
+![App feed](images/app-feed.png)
+
+### Commands, tartib se, har VM labelled
+
+**Ye Kafka wali VM ka terminal hai** (172.31.20.52, sirf broker):
+
+```bash
+KAFKA_BIND=172.31.20.52 KAFKA_ADVERTISED_HOST=172.31.20.52 docker compose -f kafka/docker-compose.kafka-server.yml up -d
+```
+
+**Ye main app wali VM ke terminal par run kar raha hun** (172.31.24.99):
+
+```bash
+FILTER_ENABLED=true FILTER_CAPACITY=120000 BCRYPT_ROUNDS=12 RATE_LIMIT_ENABLED=true MONGO_URI='mongodb://172.31.18.35:27017,172.31.28.7:27017/?replicaSet=rs0' REDIS_URL=redis://172.31.27.91:6379/0 FEED_CACHE_ENABLED=false KAFKA_LIKES_ENABLED=true KAFKA_BOOTSTRAP_SERVERS=172.31.20.52:9092 .venv/bin/uvicorn main:app --host 0.0.0.0 --port 8000 --workers 2
+```
+
+```bash
+MONGO_URI='mongodb://172.31.18.35:27017,172.31.28.7:27017/?replicaSet=rs0' KAFKA_BOOTSTRAP_SERVERS=172.31.20.52:9092 REDIS_URL=redis://172.31.27.91:6379/0 .venv/bin/python consumer.py
+```
+
+**Ye mera stress server hai, yahan main k6 ki command run kar raha hun** (172.31.24.157):
+
+```bash
+BASE_URL=http://172.31.24.99:8000 VUS=50 DURATION=30s USERNAME=<user> PASSWORD=<password> POST_ID=<post-id> k6 run --quiet load-testing/kafka-likes.js
+```
+
+Cleanup: test user/post delete, users 110,002, posts 0.
+Raw: [`results/`](results/).

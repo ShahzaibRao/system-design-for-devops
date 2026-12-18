@@ -1,0 +1,29 @@
+BURST consumer band, async likes 50VU 20s
+ye mera stress server hai, yahan main k6 ki command run kar raha hun
+started
+k6 finished, output bytes 1626
+
+     ✓ like 200
+
+     █ setup
+
+       ✓ login 200
+
+     checks.........................: 100.00% 9988 out of 9988
+     data_received..................: 5.3 MB  258 kB/s
+     data_sent......................: 4.3 MB  211 kB/s
+     http_req_blocked...............: avg=12.47µs  min=1.48µs  med=3.44µs  max=3.69ms   p(90)=5.58µs   p(95)=6.57µs  
+     http_req_connecting............: avg=8µs      min=0s      med=0s      max=3.62ms   p(90)=0s       p(95)=0s      
+     http_req_duration..............: avg=100.07ms min=42.64ms med=97.6ms  max=297.63ms p(90)=117.24ms p(95)=153.59ms
+       { expected_response:true }...: avg=100.07ms min=42.64ms med=97.6ms  max=297.63ms p(90)=117.24ms p(95)=153.59ms
+   ✓ http_req_failed................: 0.00%   0 out of 9988
+     http_req_receiving.............: avg=4.49ms   min=26.75µs med=3.97ms  max=78.95ms  p(90)=7.35ms   p(95)=8.8ms   
+     http_req_sending...............: avg=21.9µs   min=6.64µs  med=13.59µs max=1.39ms   p(90)=25.6µs   p(95)=31.28µs 
+     http_req_tls_handshaking.......: avg=0s       min=0s      med=0s      max=0s       p(90)=0s       p(95)=0s      
+     http_req_waiting...............: avg=95.56ms  min=38.17ms med=93.14ms max=297.37ms p(90)=111.97ms p(95)=144.83ms
+     http_reqs......................: 9988    491.041894/s
+     iteration_duration.............: avg=100.2ms  min=42.76ms med=97.73ms max=206.74ms p(90)=117.35ms p(95)=153.74ms
+     iterations.....................: 9987    490.992731/s
+     vus............................: 50      min=50           max=50
+     vus_max........................: 50      min=50           max=50
+
