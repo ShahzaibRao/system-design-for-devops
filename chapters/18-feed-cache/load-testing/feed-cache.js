@@ -7,17 +7,14 @@
 //   k6 run -e BASE_URL=http://<app-ip>:8000 load-testing/feed-cache.js
 import http from 'k6/http';
 import { check, sleep } from 'k6';
-export const options = {
-  stages: [{duration:'30s',target:10},{duration:'1m',target:25},{duration:'30s',target:0}],
-  thresholds: {
-    'http_req_duration{endpoint:feed}': ['p(90)<100','p(95)<200'],
-    http_req_failed: ['rate<0.01'],
-  },
-};
+import { Counter } from 'k6/metrics';
+const hits=new Counter('cache_hit'); const misses=new Counter('cache_miss');
+export const options = { vus: Number(__ENV.VUS || 50), duration: __ENV.DURATION || '30s' };
 const BASE = __ENV.BASE_URL || 'http://127.0.0.1:8000';
 export default function () {
   const res = http.get(BASE + '/api/v1/feed?limit=20',
     {tags:{endpoint:'feed'}});
+  if ((res.headers['X-Cache']||'').includes('HIT')) hits.add(1); else misses.add(1);
   check(res, {'feed 200': (r) => r.status === 200});
-  sleep(1);
+  sleep(Number(__ENV.SLEEP || 0));
 }

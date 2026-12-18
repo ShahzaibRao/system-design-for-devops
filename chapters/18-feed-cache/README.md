@@ -116,3 +116,59 @@ Do dafa chalao: pehle MISS, phir HIT.
 - Feed ab bhi sab ki posts dikhati hai. Agla chapter followers
   hai: sirf followed logon ki feed, wahi cursor, wahi cache
   pattern, lekin har user ki apni key.
+
+
+## Scale measurement — asal headline (fresh fleet, 2026-12-18)
+
+Har VM **2 core / 913MB RAM**: app 172.31.24.99 (`--workers 2`),
+database 172.31.18.35, **cache 172.31.27.91 (sirf Redis)**,
+monitoring 172.31.25.94, stress 172.31.24.157. **200,000 posts**,
+feed `limit=20`, 30s.
+
+| Feed cache | Users (VU) | Req/s | Avg | p90 | p95 | HIT / MISS |
+|---|---|---|---|---|---|---|
+| OFF | 50 | 5.61 | 8.84s | 9.13s | 9.32s | 0 / 200 |
+| **ON** | 50 | **463.3** | 107.7ms | 92.5ms | **100.6ms** | 13,873 / 50 |
+| **ON** | 200 | 333.2 | 598.2ms | 405.5ms | 413.7ms | 9,979 / 80 |
+
+**Wahi machine, 82 guna capacity** (5.6 → 463 req/s). MISS sirf
+shuru ki stampede hai (khaali cache par 50 users aik saath, max
+9.17s) — ye hadd bhi number mein hai, chhupayi nahi.
+
+### Data / bandwidth
+
+k6: OFF received 940 kB (200 jawab), ON received 65 MB (13,923
+jawab) — data zyada kyunke jawab 70 guna zyada. Database VM
+counters: OFF har request par DB data **4.78 KB**, ON par **21 B**
+— database tak jaane wala data per request takreeban 228 guna kam.
+
+![App feed](images/app-feed.png)
+
+### Commands, tartib se, har VM labelled
+
+**Ye cache wali VM ka terminal hai** (172.31.27.91):
+
+```bash
+docker compose -f docker-compose.cache-server.yml up -d
+```
+
+**Ye main app wali VM ke terminal par run kar raha hun** (172.31.24.99):
+
+```bash
+FILTER_ENABLED=true FILTER_CAPACITY=120000 BCRYPT_ROUNDS=12 RATE_LIMIT_ENABLED=true MONGO_URI=mongodb://172.31.18.35:27017 REDIS_URL=redis://172.31.27.91:6379/0 FEED_CACHE_ENABLED=true .venv/bin/uvicorn main:app --host 0.0.0.0 --port 8000 --workers 2
+```
+
+**Ye mera stress server hai, yahan main k6 ki command run kar raha hun** (172.31.24.157):
+
+```bash
+BASE_URL=http://172.31.24.99:8000 VUS=50 DURATION=30s k6 run --quiet load-testing/feed-cache.js
+```
+
+**Database wali VM ka terminal** (172.31.18.35):
+
+```bash
+docker compose -f docker-compose.database-server.yml up -d
+```
+
+Cleanup: 200,000 posts delete, Redis flush, users 110,002.
+Raw: [`results/`](results/).

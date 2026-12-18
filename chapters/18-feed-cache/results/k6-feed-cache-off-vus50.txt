@@ -1,0 +1,32 @@
+ye mera stress server hai, yahan main k6 ki command run kar raha hun
+BASE_URL=http://172.31.24.99:8000 VUS=50 DURATION=30s k6 run --quiet ~/load-testing/feed-cache.js
+FEED_CACHE_ENABLED=false posts=200000 REDIS_URL=redis://172.31.27.91:6379/0
+launched
+     checks.........................: 100.00% 200 out of 200
+     data_received..................: 940 kB  26 kB/s
+     data_sent......................: 21 kB   578 B/s
+     http_req_duration..............: avg=8.84s    min=7.92s  med=8.86s    max=9.61s   p(90)=9.13s    p(95)=9.32s   
+     http_req_failed................: 0.00%   0 out of 200
+     http_reqs......................: 200     5.606974/s
+
+     ✓ feed 200
+
+     cache_miss.....................: 200     5.606974/s
+     checks.........................: 100.00% 200 out of 200
+     data_received..................: 940 kB  26 kB/s
+     data_sent......................: 21 kB   578 B/s
+     http_req_blocked...............: avg=790.52µs min=3.04µs med=4.88µs   max=5.41ms  p(90)=3.52ms   p(95)=4.57ms  
+     http_req_connecting............: avg=775.26µs min=0s     med=0s       max=5.33ms  p(90)=3.48ms   p(95)=4.53ms  
+     http_req_duration..............: avg=8.84s    min=7.92s  med=8.86s    max=9.61s   p(90)=9.13s    p(95)=9.32s   
+       { expected_response:true }...: avg=8.84s    min=7.92s  med=8.86s    max=9.61s   p(90)=9.13s    p(95)=9.32s   
+     http_req_failed................: 0.00%   0 out of 200
+     http_req_receiving.............: avg=166.88µs min=47.5µs med=129.08µs max=684.2µs p(90)=259µs    p(95)=307.4µs 
+     http_req_sending...............: avg=183.35µs min=7.94µs med=21.88µs  max=1.02ms  p(90)=770.81µs p(95)=851.63µs
+     http_req_tls_handshaking.......: avg=0s       min=0s     med=0s       max=0s      p(90)=0s       p(95)=0s      
+     http_req_waiting...............: avg=8.84s    min=7.92s  med=8.86s    max=9.61s   p(90)=9.13s    p(95)=9.31s   
+     http_reqs......................: 200     5.606974/s
+     iteration_duration.............: avg=8.84s    min=7.92s  med=8.86s    max=9.61s   p(90)=9.14s    p(95)=9.32s   
+     iterations.....................: 200     5.606974/s
+     vus............................: 47      min=47         max=50
+     vus_max........................: 50      min=50         max=50
+
