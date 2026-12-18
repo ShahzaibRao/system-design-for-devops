@@ -213,3 +213,23 @@ BASE_URL=http://172.31.24.99:8000 VUS=50 DURATION=30s k6 run --quiet load-testin
 
 Raw outputs sirf supporting evidence hain, asal numbers upar wali
 tables mein hain: [`results/`](results/) (jahan maujood ho).
+
+## Fresh fleet results (2026-12-18, dobara perform kiya)
+
+App 172.31.24.99 (--workers 2), MongoDB 172.31.18.35 + replica,
+users 110,002 base, `FILTER_CAPACITY=120000`. Hamla sirf apni
+app, fake data.
+
+| Step | Nateeja |
+|---|---|
+| Audit | sink nahi, textContent 14 dafa, `contentP.textContent` line 36 |
+| Payload post/comment (before) | 201 literal text, browser mein alert nahi aaya |
+| Token before | body mein len 64, localStorage, DB plaintext |
+| Migration | 4 plaintext sessions par startup crash `DuplicateKeyError token_hash_1 dup key {token_hash: null}` |
+| Login after | 200, body mein token nahi, Set-Cookie HttpOnly Max-Age=86400 SameSite=lax |
+| Re-attack | payload literal, purana Bearer 401, /me cookie 2.8ms |
+| Browser after | document.cookie khaali, localStorage khaali, alert nahi |
+| DB after | sirf token_hash len 64, token field nahi |
+
+![Feed before patch](screenshots/browser-feed-before.png)
+![Feed after patch](screenshots/browser-feed-after.png)
