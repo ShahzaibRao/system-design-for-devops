@@ -8,6 +8,6 @@ scrape_configs:
       # container host machine ko host.docker.internal se dekhta hai.
       # Recording/production topology mein Prometheus alag
       # monitoring-server par hota hai, wahan target app-server ka
-      # private IP hota hai, jaise 172.31.17.215:8000.
+      # private IP hota hai, jaise 172.31.24.99:8000.
       # Sirf ye aik line badalti hai, baaki sab waisa hi rehta hai.
       - targets: ["host.docker.internal:8000"]
