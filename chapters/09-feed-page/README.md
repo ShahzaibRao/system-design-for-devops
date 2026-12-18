@@ -217,3 +217,21 @@ BASE_URL=http://172.31.24.99:8000 VUS=50 DURATION=30s k6 run --quiet load-testin
 
 Raw outputs sirf supporting evidence hain, asal numbers upar wali
 tables mein hain: [`results/`](results/) (jahan maujood ho).
+
+## Fresh fleet results (2026-12-18, dobara perform kiya)
+
+App 172.31.24.99 (--workers 2), MongoDB 172.31.18.35 + replica,
+k6 stress VM 172.31.24.157 se, users 110,002 base,
+`FILTER_CAPACITY=120000`.
+
+| Flow | Jawab | Waqt/Number |
+|---|---|---|
+| Post ×3 / feed newest-first | 201 / 200 | ~3.1–3.5ms / 2.7ms |
+| Like / dobara like (idempotent) | count 1 / 1 | 6.8ms / 3.4ms |
+| 20 parallel likes, 1 user | likes_count 1 | exact |
+| 50 parallel views | views 50 | exact |
+| 1000 seed posts, feed (limit 20) | 200, 3561B | ~3.3ms, explain keys 20/1007 |
+| k6 feed, stress VM, 20 VU 30s | 5,627 req, error 0% | avg 6.11ms, p90 10.15ms, p95 12.64ms, 186.9 req/s |
+| Baghair login post (kamzori) | 201 | 3.6ms — Chapter 10 band kare ga |
+
+![Feed browser](screenshots/browser-feed.png)
