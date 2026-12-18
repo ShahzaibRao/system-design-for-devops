@@ -65,8 +65,8 @@ jawab HyperLogLog de hi nahi sakta, naam hai hi nahi.
   "Maloom nahi" aur "zero" alag baatein hain.
 - Flag `UNIQUE_VIEWS_ENABLED` (default true). Off ho to
   unique null, frontend unique wala hisa chhupa deta hai.
-- Redis container database-server par (MongoDB wali machine),
-  port sirf private IP par, memory cap 128m, append-only on
+- Redis container cache-server par (alag machine, 172.31.27.91),
+  port sirf private IP par, append-only on
   taake container restart par sketches bach jayen. Redis par
   default password nahi hota — isay internet par khula
   chhorna apna data har kisi ko dena hai.
@@ -104,10 +104,10 @@ liye). Cleanup: users 10,002, posts 0, sessions 0, Redis keys
 ```bash
 cd chapters/13-unique-views
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-docker compose up -d redis
+docker compose -f docker-compose.cache-server.yml up -d
 FILTER_ENABLED=true BCRYPT_ROUNDS=12 RATE_LIMIT_ENABLED=true \
-  MONGO_URI=mongodb://localhost:27017 \
-  REDIS_URL=redis://127.0.0.1:6379/0 \
+  MONGO_URI=mongodb://172.31.18.35:27017 \
+  REDIS_URL=redis://172.31.27.91:6379/0 \
   .venv/bin/uvicorn main:app --host 0.0.0.0 --port 8000
 ```
 
@@ -144,3 +144,71 @@ aur 403 toota hua patch lage ga.
   calls, N+1 ki shakal). Pipeline aage ke chapter mein.
 - Post delete ho to sketch key reh jati hai (Chapter 16
   mein delete ke saath saaf karen ge).
+
+
+## Scale measurement — asal headline (fresh fleet, 2026-12-18)
+
+Har VM **2 core / 913MB RAM**: app 172.31.24.99 (`--workers 2`),
+database 172.31.18.35 (MongoDB), **cache 172.31.27.91 (sirf Redis)**,
+monitoring 172.31.25.94, stress 172.31.24.157 (k6).
+
+### Memory: exact list vs sketch
+
+Cache wali VM par Redis mein asal add kar ke `MEMORY USAGE` naapa:
+
+| Unique viewers | Exact SET | HyperLogLog | HLL ginti | Error | Farq |
+|---|---|---|---|---|---|
+| 100,000 | 5,572,976 B (5.6 MB) | **14,392 B** | 99,374 | -0.63% | **387x kam** |
+| 1,000,000 | 48,388,720 B (48.4 MB) | **14,392 B** | 1,006,383 | +0.64% | **3,362x kam** |
+
+Sketch ka size viewers ke saath barhta hi nahi. Har post par exact
+list rakho to lakhon posts par RAM ka bill aaye ga; sketch se wahi
+chhoti cache machine sambhal leti hai. Qeemat: ginti taqreeban hai,
+kis ne dekha ye jawab nahi milta.
+
+### Load qeemat: view + feed, 50 users, 30s
+
+| Unique views | Req/s (view+feed) | Avg | p90 | p95 | Errors | k6 data recv/sent |
+|---|---|---|---|---|---|---|
+| OFF (sirf Mongo $inc) | 804.4 | 61.3ms | 81.8ms | 89.9ms | 0% | 8.5 MB / 8.5 MB |
+| ON (+ Redis PFADD/PFCOUNT) | 687.6 | 71.8ms | 97.9ms | 107.4ms | 0% | 7.2 MB / 7.2 MB |
+
+Thodi latency qeemat hai, badlay mein unique ginti 14KB mein hai.
+PFCOUNT load ke baad 1 raha (aik hi user baar baar view kar raha tha).
+
+### App asal screenshots
+
+![App home](images/app-home.png)
+
+![App login](images/app-login.png)
+
+![App feed](images/app-feed.png)
+
+### Commands, tartib se, har VM labelled
+
+**Ye cache wali VM ka terminal hai** (172.31.27.91), yahan sirf Redis hai:
+
+```bash
+docker compose -f docker-compose.cache-server.yml up -d
+```
+
+**Ye main app wali VM ke terminal par run kar raha hun** (172.31.24.99):
+
+```bash
+FILTER_ENABLED=true FILTER_CAPACITY=120000 BCRYPT_ROUNDS=12 RATE_LIMIT_ENABLED=true MONGO_URI=mongodb://172.31.18.35:27017 REDIS_URL=redis://172.31.27.91:6379/0 UNIQUE_VIEWS_ENABLED=true .venv/bin/uvicorn main:app --host 0.0.0.0 --port 8000 --workers 2
+```
+
+**Ye mera stress server hai, yahan main k6 ki command run kar raha hun** (172.31.24.157):
+
+```bash
+BASE_URL=http://172.31.24.99:8000 VUS=50 DURATION=30s USERNAME=scale13_user PASSWORD=scale13-secret POST_ID=<post-id> k6 run --quiet load-testing/unique-views.js
+```
+
+**Database wali VM ka terminal** (172.31.18.35):
+
+```bash
+docker compose -f docker-compose.database-server.yml up -d
+```
+
+Cleanup: test user/post/sessions delete, Redis scale keys delete,
+users wapas 110,002, posts 0. Raw: [`results/`](results/).

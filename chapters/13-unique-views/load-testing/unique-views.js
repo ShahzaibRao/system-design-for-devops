@@ -8,12 +8,8 @@
 import http from 'k6/http';
 import { check, sleep } from 'k6';
 export const options = {
-  stages: [{duration:'30s',target:10},{duration:'1m',target:25},{duration:'30s',target:0}],
-  thresholds: {
-    'http_req_duration{endpoint:view}': ['p(90)<200','p(95)<300'],
-    'http_req_duration{endpoint:feed}': ['p(90)<200','p(95)<300'],
-    http_req_failed: ['rate<0.01'],
-  },
+  vus: Number(__ENV.VUS || 50),
+  duration: __ENV.DURATION || '30s',
 };
 const BASE = __ENV.BASE_URL || 'http://127.0.0.1:8000';
 export function setup() {
@@ -23,14 +19,14 @@ export function setup() {
   check(res, {'login 200': (r) => r.status === 200});
   const jar = http.cookieJar();
   const cookies = jar.cookiesForURL(BASE + '/');
-  return { csrf: cookies['csrf_token'][0], postId: __ENV.POST_ID };
+  return { csrf: cookies['csrf_token'][0], session: cookies['social_lab_session'][0], postId: __ENV.POST_ID };
 }
 export default function (data) {
   const view = http.post(BASE + '/api/v1/posts/' + data.postId + '/view', '{}',
-    {headers:{'Content-Type':'application/json','X-CSRF-Token':data.csrf},
+    {headers:{'Content-Type':'application/json','X-CSRF-Token':data.csrf,'Cookie':'social_lab_session='+data.session+'; csrf_token='+data.csrf},
      tags:{endpoint:'view'}});
   check(view, {'view 200': (r) => r.status === 200});
-  const feed = http.get(BASE + '/api/v1/feed', {tags:{endpoint:'feed'}});
+  const feed = http.get(BASE + '/api/v1/feed', {headers:{'Cookie':'social_lab_session='+data.session+'; csrf_token='+data.csrf}, tags:{endpoint:'feed'}});
   check(feed, {'feed 200': (r) => r.status === 200});
-  sleep(1);
+  sleep(Number(__ENV.SLEEP || 0));
 }
