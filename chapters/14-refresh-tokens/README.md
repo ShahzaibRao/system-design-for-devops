@@ -54,7 +54,14 @@ ke baad bhi dikha). Naya qaaida naye logins par lagta hai;
 purane foran marne hon to sessions collection saaf karo —
 user sab dobara login karen ge, ye faisla likh kar lo.
 
-## Step 3 — Naapa hua nateeja (fleet, 2026-12-17)
+## Step 3 — Naapa hua nateeja (fresh fleet, 2026-12-18)
+
+Fresh 7-VM fleet (2026-12-18): app wali VM par sirf app
+(2 workers), database wali VM par MongoDB primary, replica
+wali par copy, cache wali par Redis, monitoring wali par
+Prometheus+Grafana, stress wali par k6, Kafka wali aage ke
+liye. Sab 2-core/913MB, private IP se baat.
+
 
 | Check | Pehle | Baad mein |
 |---|---|---|
@@ -62,21 +69,19 @@ user sab dobara login karen ge, ye faisla likh kar lo.
 | Refresh token | tha hi nahi | 604800s (7 din), HttpOnly, Path=/api/v1/auth |
 | CSRF cookie | 86400s | 604800s (refresh jitni) |
 | Refresh baghair CSRF | — | 403 csrf token missing |
-| Sahi refresh | — | 200 refreshed, 8.6ms, naye dono token |
+| Sahi refresh | — | 200 refreshed, 10.1ms, naye dono token |
 | Purana refresh dobara (hamla) | — | **401 reuse detected, sab revoke** |
 | Reuse ke baad naya access | — | /me 401, refresh 401 |
-| Access expiry (TTL 5s test) | login page | /me 401 → silent refresh 200 8.2ms → /me 200 |
+| Access expiry (TTL 5s test) | login page | /me 401 → silent refresh 200 8.9ms → /me 200 |
 | Logout ke baad purana refresh | — | 401 invalid or expired refresh token |
 | Flag off | — | Max-Age=86400, refresh cookie 0, endpoint 404 |
 | Normal flow post/view/unique | chalta tha | 201, total 1 unique 1, chalta hai |
 
-Login ~300ms (bcrypt) hai, refresh ~8ms — silent refresh
-sasta hai kyunke password check hi nahi hota. Timings
-app-server curl samples hain, k6 nahi (stress/monitoring
-band; `load-testing/refresh.js` tayyar hai — har VU apna
-login karta hai kyunke rotation mein token share nahi hota).
-Cleanup: users 10,002, posts 0, sessions 0, refresh_tokens 0,
-used_refresh_tokens 0, Redis keys 0, app band.
+Login ~320ms (bcrypt) hai, refresh ~10ms — silent refresh
+~32x sasta hai kyunke password check hi nahi hota. Baseline
+login 318.5ms Max-Age=86400, refresh endpoint 404 tha. Reuse
+par 401 4.4ms mein aaya, phir /me aur naya refresh dono 401.
+Test users aur un ke session cleanup mein delete kar diye.
 
 ## Chalana
 
