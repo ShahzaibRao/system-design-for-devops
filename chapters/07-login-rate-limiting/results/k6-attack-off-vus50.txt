@@ -1,0 +1,44 @@
+ye mera stress server hai, yahan main k6 ki command run kar raha hun
+BASE_URL=http://172.31.24.99:8000 VUS=50 DURATION=30s k6 run --quiet ~/load-testing/login-attack.js
+RATE_LIMIT_ENABLED=false app=2core/913MB workers=2 victim=loadtest7_victim
+launched
+--- hamlay ke darmiyan asal user (app wali VM se timing) ---
+{"username":"kuchnaya123","available":true}
+
+real	0m0.110s
+user	0m0.005s
+sys	0m0.003s
+{"message":"login successful","username":"loadtest7_legit"}
+
+real	0m7.721s
+user	0m0.004s
+sys	0m0.005s
+ 04:55:40 up 42 min,  0 users,  load average: 14.77, 7.61, 4.60
+     checks.....................: 100.00% 400 out of 400
+     data_received..............: 35 kB   1.1 kB/s
+     data_sent..................: 44 kB   1.4 kB/s
+     http_req_duration..........: avg=7.74s    min=7.02s   med=7.76s   max=8.52s    p(90)=8.02s    p(95)=8.11s   
+     http_req_failed............: 100.00% 200 out of 200
+     http_reqs..................: 200     6.406922/s
+
+     ✓ status is 401 or 429
+     ✓ detail present
+
+     checks.....................: 100.00% 400 out of 400
+     data_received..............: 35 kB   1.1 kB/s
+     data_sent..................: 44 kB   1.4 kB/s
+     http_req_blocked...........: avg=852.5µs  min=2.53µs  med=5.4µs   max=11.41ms  p(90)=2.68ms   p(95)=4.41ms  
+     http_req_connecting........: avg=813.5µs  min=0s      med=0s      max=11.37ms  p(90)=2.48ms   p(95)=4.16ms  
+     http_req_duration..........: avg=7.74s    min=7.02s   med=7.76s   max=8.52s    p(90)=8.02s    p(95)=8.11s   
+     http_req_failed............: 100.00% 200 out of 200
+     http_req_receiving.........: avg=95.6µs   min=26.43µs med=85.05µs max=892.33µs p(90)=121.59µs p(95)=225.98µs
+     http_req_sending...........: avg=164.69µs min=8.56µs  med=27.63µs max=2.11ms   p(90)=352.42µs p(95)=1.28ms  
+     http_req_tls_handshaking...: avg=0s       min=0s      med=0s      max=0s       p(90)=0s       p(95)=0s      
+     http_req_waiting...........: avg=7.74s    min=7.02s   med=7.76s   max=8.52s    p(90)=8.02s    p(95)=8.11s   
+     http_reqs..................: 200     6.406922/s
+     iteration_duration.........: avg=7.74s    min=7.02s   med=7.76s   max=8.52s    p(90)=8.02s    p(95)=8.11s   
+     iterations.................: 200     6.406922/s
+     status_401.................: 200     6.406922/s
+     vus........................: 31      min=31         max=50
+     vus_max....................: 50      min=50         max=50
+

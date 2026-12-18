@@ -90,7 +90,7 @@ docker run --rm --network host \
 **Topology ki imaandari:** test mein k6 app-server par hi chala
 (stress-testing server band tha). Recording mein k6 alag
 stress-testing server par chalega aur `BASE_URL` app-server ka
-private IP ho ga, jaise `http://172.31.17.215:8000`. Neeche
+private IP ho ga, jaise `http://172.31.24.99:8000`. Neeche
 walay numbers "app-server par naapay gaye" hain — alag machine
 se numbers dobara naapo.
 
@@ -240,3 +240,65 @@ barhao.
   username enumeration mumkin hai. Dummy bcrypt hash chahiye.
 - Signup par rate limit abhi nahi hai.
 - Alerts nahi hain, graph dekhna abhi insaan ka kaam hai.
+
+
+## Scale measurement — asal headline (fresh fleet, 2026-12-18)
+
+Har VM **2 core / 913MB RAM**: app 172.31.24.99 (`--workers 2`),
+database 172.31.18.35, monitoring 172.31.25.94, stress
+172.31.24.157. Hamla: aik victim user par ghalat password, 30s.
+
+| Rate limit | Hamlaawar (VU) | Koshishein | Rate | Avg | p95 | 401 / 429 | Asal user login (hamlay ke darmiyan) |
+|---|---|---|---|---|---|---|---|
+| OFF | 50 | 200 | 6.41/s | 7.74s | 8.11s | 200 / 0 | **7.72s** |
+| **ON** | 50 | 53,085 | 1,768.6/s | 28.1ms | 80.2ms | **10 / 53,075** | **0.55s** |
+| **ON** | 200 | 46,509 | 1,547.9/s | 128.8ms | 241.8ms | 10 ke qareeb / baaki 429 | **0.57s** |
+
+401 sirf 10 aaye: limit 5 hai aur workers 2 hain, har worker ki
+apni ginti — ye per-process limit ki hadd hai, chhupayi nahi.
+Baaki 53,075 koshishon ne bcrypt chalaya hi nahi.
+
+### Data / bandwidth
+
+OFF: k6 received 35 kB / sent 44 kB (200 koshishein, har aik ne
+poora bcrypt CPU khaya). ON: received 11 MB / sent 12 MB (53,085
+koshishein) — data zyada kyunke koshishein 265 guna zyada aayein,
+lekin har 429 jawab darwazay se gaya, CPU asal users ke liye bacha.
+Masla bandwidth nahi tha, CPU tha; rate limit ne CPU bachaya.
+
+### Cost framing
+
+Rate limit security ki sajawat nahi: baghair limit ke 50 hamlaawar
+chhoti machine ki saari CPU kha gaye aur asal user 7.7 second qataar
+mein khara raha. Limit ke saath wahi machine 200 hamlaawaron ke
+saath bhi asal user ko 0.57 second mein andar le gayi — bari machine
+khareedne ki zaroorat nahi pari.
+
+### Commands, tartib se, har VM labelled
+
+**Ye main app wali VM ke terminal par run kar raha hun** (172.31.24.99):
+
+```bash
+FILTER_ENABLED=true FILTER_CAPACITY=120000 BCRYPT_ROUNDS=12 RATE_LIMIT_ENABLED=true MONGO_URI=mongodb://172.31.18.35:27017 .venv/bin/uvicorn main:app --host 0.0.0.0 --port 8000 --workers 2
+```
+
+**Ye mera stress server hai, yahan main k6 ki command run kar raha hun** (172.31.24.157):
+
+```bash
+BASE_URL=http://172.31.24.99:8000 VUS=50 DURATION=30s k6 run --quiet load-testing/login-attack.js
+```
+
+**Database wali VM ka terminal** (172.31.18.35):
+
+```bash
+docker compose -f docker-compose.database-server.yml up -d
+```
+
+**Ye Grafana wali VM ka terminal hai** (172.31.25.94):
+
+```bash
+GRAFANA_ADMIN_PASSWORD=apna-password docker compose -f docker-compose.monitoring-server.yml up -d
+```
+
+Cleanup: victim/legit test users delete, count wapas 110,002.
+Raw: [`results/`](results/).
