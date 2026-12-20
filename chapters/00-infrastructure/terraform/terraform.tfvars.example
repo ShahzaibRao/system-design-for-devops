@@ -1,0 +1,50 @@
+# Is file ko terraform.tfvars naam se copy karen aur apni values likhen.
+# key_name apne AWS account ke EC2 key pair ka naam hai.
+key_name = "your-key-pair-name"
+
+# Behtar hai apni public IP tak mehdood karen, masalan "203.0.113.10/32"
+# allowed_ingress_cidr = "your-ip/32"
+
+instances = {
+  app-server = {
+    role          = "application"
+    instance_type = "t3.micro"
+    state         = "running"
+  }
+
+  database-server = {
+    role          = "database"
+    instance_type = "t3.micro"
+    state         = "running"
+  }
+
+  stress-testing = {
+    role          = "stress-testing"
+    instance_type = "t3.micro"
+    state         = "running"
+  }
+
+  monitoring-server = {
+    role          = "monitoring"
+    instance_type = "t3.micro"
+    state         = "running"
+  }
+
+  cache-server = {
+    role          = "cache-redis"
+    instance_type = "t3.micro"
+    state         = "running"
+  }
+
+  kafka-server = {
+    role          = "kafka"
+    instance_type = "t3.micro"
+    state         = "running"
+  }
+
+  replica-server = {
+    role          = "database-replica"
+    instance_type = "t3.micro"
+    state         = "running"
+  }
+}

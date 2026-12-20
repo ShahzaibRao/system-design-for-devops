@@ -11,9 +11,17 @@ AI code likh sakta hai. Lekin kya maangna hai, aur jo mila wo theek hai ya nahi,
 
 Har episode mein chaar kaam hote hain: masla samjho, AI se sahi cheez maango, code check karo, aur phir tor kar dekho.
 
+## Shuru kahan se karen — Chapter 00 Infrastructure
+
+Agar aap ke paas AWS account hai to pehle [Chapter 00 — Infrastructure](chapters/00-infrastructure) se shuru karen.
+Wahan Terraform code hai jis se aap apni 7 VMs (app, database, replica, monitoring, stress, cache, kafka)
+AWS par bana kar series ke saaray tasks khud perform kar sakte hain, bilkul videos ki tarah.
+Cost warning wahan likhi hai: kaam ke baad VMs stop ya destroy kar den, bill aap ke account par aayega.
+
 ## Chapters
 | Chapter | Folder | Tag |
 |---|---|---|
+| 00 — Infrastructure (AWS VMs, Terraform) | [chapters/00-infrastructure](chapters/00-infrastructure) | — |
 | 01 — Simple signup/login | [chapters/01-simple-signup-login](chapters/01-simple-signup-login) | `ep01-simple-signup-login` |
 | 02 — Password hashing | [chapters/02-password-hashing](chapters/02-password-hashing) | `ep02-password-hashing` |
 | 03 — Database (MongoDB) | [chapters/03-database-mongodb](chapters/03-database-mongodb) | `ep03-database-mongodb` |
