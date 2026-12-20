@@ -1,5 +1,8 @@
 # Is file ko terraform.tfvars naam se copy karen aur apni values likhen.
-# key_name apne AWS account ke EC2 key pair ka naam hai.
+# key_name apne AWS account ke EC2 key pair ka NAAM hai (key file nahi).
+# Agar account mein pehle se key pair hai to bas us ka naam yahan likh dein.
+# Agar nahi hai to pehle key banayen ya apni SSH key import karen —
+# dono tareeqay ../README.md ke "SSH key" section mein step by step hain.
 key_name = "your-key-pair-name"
 
 # Behtar hai apni public IP tak mehdood karen, masalan "203.0.113.10/32"
